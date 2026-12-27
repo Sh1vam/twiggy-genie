@@ -74,3 +74,22 @@ async def test_a_rejected_tuning_parameter_is_dropped_not_fatal(llm):
     evs = [e async for e in client.stream([{"role": "system", "content": "x"}, {"role": "user", "content": "hi"}], [])]
     assert any(e["type"] == "tool_calls" for e in evs)
     assert fake_llm.LOG[0]["reasoning_effort"] == "low" and "include_reasoning" not in fake_llm.LOG[-1]
+
+
+class ListsOptions:
+    """A small model that searches with invented filters, then lists options instead of acting."""
+    async def stream(self, messages, tools):
+        if messages[-1]["role"] == "user":
+            yield {"type": "tool_calls", "calls": [{"id": "s1", "name": "search_restaurants",
+                                                    "args": {"cuisine": "Indian", "max_total_inr": 500, "query": "dosa"}}]}
+        else:
+            yield {"type": "text", "delta": "Here are a few options. Which one would you like?"}
+
+
+async def test_listing_instead_of_acting_still_previews(srv):
+    tok, st = eval_token(srv.base, "veg"), MemoryStore()
+    ev = await turn(srv, tok, st, LLMPlanner(ListsOptions()), "a masala dosa")
+    assert [r["name"] for r in results(ev)] == ["search_restaurants", "add_to_cart", "preview_order"] and all(r["ok"] for r in results(ev))
+    assert orders(srv, tok) == []                      # still waits for the yes
+    await turn(srv, tok, st, LLMPlanner(ListsOptions()), "yes")
+    assert len(orders(srv, tok)) == 1

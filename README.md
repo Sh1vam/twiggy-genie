@@ -144,16 +144,16 @@ saying so without ordering.
 ### LLM agent
 
 <!-- eval:llm -->
-Run 2026-12-27 17:50, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 22, 'openai/gpt-oss-20b': 54}).
+Run 2026-12-27 18:44, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 67}).
 
 | metric | value |
 |---|---|
-| task success | **26/40 (65%)** |
+| task success | **31/40 (78%)** |
 | constraint violations (allergen, diet, unconfirmed order, ...) | **0** in 0 intents |
-| average tool calls per intent | 1.2 (0 refused by the runtime gate) |
-| latency per intent (average, p95) | 16.92 s, 34.29 s |
-| LLM calls, tokens (prompt + completion) | 76, 105412 + 5855 |
-| cost (list price, total / per intent) | $0.0193 / $0.00048 |
+| average tool calls per intent | 1.25 (0 refused by the runtime gate) |
+| latency per intent (average, p95) | 17.38 s, 38.87 s |
+| LLM calls, tokens (prompt + completion) | 67, 96218 + 5304 |
+| cost (list price, total / per intent) | $0.0176 / $0.00044 |
 | intents that nothing in this data can satisfy (correct answer is to say so) | 17 |
 | runs that hit an LLM error (counted as failures) | 0 |
 <!-- /eval:llm -->

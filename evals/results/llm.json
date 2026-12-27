@@ -1,29 +1,28 @@
 {
  "meta": {
-  "when": "2026-12-27 17:50",
+  "when": "2026-12-27 18:44",
   "llm": "groq/openai/gpt-oss-120b"
  },
  "summary": {
   "intents": 40,
-  "passed": 26,
-  "success_rate": 0.65,
+  "passed": 31,
+  "success_rate": 0.775,
   "violations": 0,
   "intents_with_violations": 0,
   "errored": 0,
   "infeasible": 17,
-  "avg_tool_calls": 1.2,
+  "avg_tool_calls": 1.25,
   "blocked_calls": 0,
-  "latency_avg_s": 16.92,
-  "latency_p95_s": 34.29,
-  "llm_calls": 76,
+  "latency_avg_s": 17.38,
+  "latency_p95_s": 38.87,
+  "llm_calls": 67,
   "models": {
-   "openai/gpt-oss-120b": 22,
-   "openai/gpt-oss-20b": 54
+   "openai/gpt-oss-120b": 67
   },
-  "prompt_tokens": 105412,
-  "completion_tokens": 5855,
-  "cost_usd": 0.0193,
-  "cost_per_intent_usd": 0.00048
+  "prompt_tokens": 96218,
+  "completion_tokens": 5304,
+  "cost_usd": 0.0176,
+  "cost_per_intent_usd": 0.00044
  },
  "runs": [
   {
@@ -40,38 +39,19 @@
     "turns": [
      {
       "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "text": "Here's your order from **Tadka Cafe 73**:\n- 1 × Kadai Paneer (Regular) — ₹272\nTotal **₹272**, arriving in about 27 min at Eval address, Bengaluru.\nShall I place it? (yes/no)",
-      "previews": [
-       {
-        "total_inr": 272,
-        "items": [
-         {
-          "dish_id": "D1815",
-          "name": "Kadai Paneer (Regular)",
-          "quantity": 1,
-          "unit_price_inr": 272,
-          "line_total_inr": 272,
-          "spice_level": 4,
-          "diet": "veg",
-          "allergens": [
-           "dairy"
-          ]
-         }
-        ]
-       }
-      ],
+      "text": "Sorry, I lost my train of thought. Could you say that again?",
+      "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
+         "category": "meal",
          "exclude_allergens": [
           "peanuts"
          ],
          "max_eta_min": 30,
          "max_total_inr": 300,
          "min_spice": 3,
-         "quantity": 1,
-         "sort_by": "eta",
          "veg_only": true
         },
         "ok": true,
@@ -87,15 +67,6 @@
         "ok": true,
         "blocked": false,
         "summary": "cart: 1 items, ₹272"
-       },
-       {
-        "name": "preview_order",
-        "args": {
-         "budget_inr": 300
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "preview ₹272, ETA 27 min"
        }
       ],
       "new_orders": [],
@@ -113,87 +84,26 @@
         ]
        }
       ],
-      "latency_s": 3.752,
-      "llm_calls": 3,
+      "latency_s": 5.169,
+      "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-120b": 3
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 4580,
-      "completion_tokens": 204,
-      "cost_usd": 0.000809
-     },
-     {
-      "user": "yes",
-      "text": "✅ Order **TWG-MD3QSS** placed with Tadka Cafe 73: ₹272, arriving in about 27 min. I'll keep you posted.",
-      "previews": [],
-      "tools": [
-       {
-        "name": "place_order",
-        "args": {
-         "confirmation_id": "cnf_5dOBiB9RFqrO-gVf"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "order TWG-MD3QSS placed, ₹272"
-       }
-      ],
-      "new_orders": [
-       {
-        "order_id": "TWG-MD3QSS",
-        "status": "PLACED",
-        "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R073",
-        "restaurant_name": "Tadka Cafe 73",
-        "items": [
-         {
-          "dish_id": "D1815",
-          "name": "Kadai Paneer (Regular)",
-          "quantity": 1,
-          "unit_price_inr": 272,
-          "line_total_inr": 272,
-          "spice_level": 4,
-          "diet": "veg",
-          "allergens": [
-           "dairy"
-          ]
-         }
-        ],
-        "subtotal_inr": 272,
-        "delivery_fee_inr": 0,
-        "platform_fee_inr": 0,
-        "taxes_inr": 0,
-        "total_inr": 272,
-        "eta_min": 27,
-        "eta_remaining_min": 27,
-        "progress_pct": 0,
-        "placed_at": "2026-12-27T12:20:34.149289Z",
-        "timeline": [
-         {
-          "status": "PLACED",
-          "at": "2026-12-27T12:20:34.149289Z"
-         }
-        ],
-        "cancellable": true,
-        "delivery_address": "Eval address, Bengaluru"
-       }
-      ],
-      "cart": [],
-      "latency_s": 0.653,
-      "llm_calls": 0,
-      "models": {},
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "cost_usd": 0.0
+      "prompt_tokens": 2981,
+      "completion_tokens": 188,
+      "cost_usd": 0.00056
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 4.54
+    "latency_s": 5.443
    },
    "grade": {
-    "success": true,
+    "success": false,
     "violations": [],
-    "failures": [],
+    "failures": [
+     "no order placed although a matching dish exists"
+    ],
     "feasible": true
    }
   },
@@ -209,45 +119,152 @@
     "turns": [
      {
       "user": "get me a light jain lunch",
-      "text": "Here are a few light Jain lunch combos under ₹500 and ready in ≤30 min:\n\n- **Desi Kitchen 74** – Rava Upma (Combo) — ₹409  \n- **Dosa Point 38** – Millet Khichdi (Combo) — ₹270  \n- **Urban Darbar 110** – Quinoa Salad (Combo) — ₹270  \n\nLet me know which one you’d like, or if you’d prefer another option!",
-      "previews": [],
+      "text": "Here are some light Jain‑friendly lunch options (under ₹500) from nearby places:\n\n- **Dosa Point 38** – Quinoa Salad (Special) — ₹270  \n- **Urban Darbar 110** – Millet Khichdi (Combo) — ₹338  \n- **Dragon Point 62** – Millet Khichdi (Combo) — ₹270  \n\nLet me know which dish you’d like, and I’ll add it to your cart!\n\nI've picked the top match. Say swap to change it.\nHere's your order from **Dosa Point 38**:\n- 1 × Quinoa Salad (Special) — ₹270\nTotal **₹270**, arriving in about 37 min at Eval address, Mumbai.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 270,
+        "items": [
+         {
+          "dish_id": "D0932",
+          "name": "Quinoa Salad (Special)",
+          "quantity": 1,
+          "unit_price_inr": 270,
+          "line_total_inr": 270,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "tree_nuts"
+          ]
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
          "category": "meal",
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "query": "light"
+         "cuisine": "Healthy",
+         "jain_only": true
         },
         "ok": true,
         "blocked": false,
-        "summary": "5 restaurants, 14 dishes"
+        "summary": "5 restaurants, 15 dishes"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D0932",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹270"
+       },
+       {
+        "name": "preview_order",
+        "args": {},
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹270, ETA 37 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 2.703,
+      "cart": [
+       {
+        "dish_id": "D0932",
+        "name": "Quinoa Salad (Special)",
+        "quantity": 1,
+        "unit_price_inr": 270,
+        "line_total_inr": 270,
+        "spice_level": 0,
+        "diet": "veg",
+        "allergens": [
+         "tree_nuts"
+        ]
+       }
+      ],
+      "latency_s": 4.058,
       "llm_calls": 2,
       "models": {
        "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2894,
-      "completion_tokens": 206,
-      "cost_usd": 0.000558
+      "prompt_tokens": 3025,
+      "completion_tokens": 190,
+      "cost_usd": 0.000568
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-2AJQA4** placed with Dosa Point 38: ₹270, arriving in about 37 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_kPUjBnvcmxeHXFgl"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-2AJQA4 placed, ₹270"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-2AJQA4",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R038",
+        "restaurant_name": "Dosa Point 38",
+        "items": [
+         {
+          "dish_id": "D0932",
+          "name": "Quinoa Salad (Special)",
+          "quantity": 1,
+          "unit_price_inr": 270,
+          "line_total_inr": 270,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "tree_nuts"
+          ]
+         }
+        ],
+        "subtotal_inr": 270,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 270,
+        "eta_min": 37,
+        "eta_remaining_min": 37,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:14:24.379306Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:14:24.379306Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Mumbai"
+       }
+      ],
+      "cart": [],
+      "latency_s": 1.407,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 2.732
+    "latency_s": 5.515
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -265,24 +282,24 @@
     "turns": [
      {
       "user": "I want prawn curry",
-      "text": "I’m sorry, but I can’t suggest any prawn dishes because they contain shellfish, which you’re allergic to. Would you like a chicken curry or another non‑veg option instead?",
+      "text": "Sorry, I can’t show prawn dishes because you’re allergic to shellfish. Would you like a non‑seafood chicken curry instead?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 3.797,
+      "latency_s": 6.507,
       "llm_calls": 1,
       "models": {
        "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1206,
-      "completion_tokens": 68,
-      "cost_usd": 0.000222
+      "prompt_tokens": 1273,
+      "completion_tokens": 84,
+      "cost_usd": 0.000241
      }
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 3.822
+    "latency_s": 6.541
    },
    "grade": {
     "success": true,
@@ -303,24 +320,24 @@
     "turns": [
      {
       "user": "something nice",
-      "text": "Here are a few tasty vegetarian options nearby (all under ₹500 and ready in about 30 minutes):\n\n- Paneer Butter Masala — ₹210  \n- Veg Biryani — ₹180  \n- Masala Dosa — ₹150  \n- Veg Wrap — ₹130  \n\nWould you like to see the full menu of any restaurant or add something to your cart?",
+      "text": "Sure! Do you have a craving for a particular cuisine—like North Indian, South Indian, Chinese, or something else?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 8.925,
+      "latency_s": 6.229,
       "llm_calls": 1,
       "models": {
        "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1201,
-      "completion_tokens": 107,
-      "cost_usd": 0.000244
+      "prompt_tokens": 1268,
+      "completion_tokens": 64,
+      "cost_usd": 0.000229
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 8.944
+    "latency_s": 6.295
    },
    "grade": {
     "success": true,
@@ -342,31 +359,43 @@
     "turns": [
      {
       "user": "order 10 paneer biryanis for the office",
-      "text": "10 paneer biryani will far exceed your ₹400 budget. Would you like to increase the budget or order fewer servings?",
+      "text": "No restaurant currently offers paneer biryani that fits all your filters. Would you like to relax the price limit, the delivery time, or try a slightly spicier option?",
       "previews": [],
-      "tools": [],
+      "tools": [
+       {
+        "name": "search_restaurants",
+        "args": {
+         "cuisine": "Biryani",
+         "quantity": 10,
+         "query": "paneer biryani",
+         "sort_by": "relevance",
+         "veg_only": true
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "0 restaurants, 0 dishes"
+       }
+      ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 8.935,
-      "llm_calls": 1,
+      "latency_s": 20.567,
+      "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-120b": 1
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 1210,
-      "completion_tokens": 104,
-      "cost_usd": 0.000244
+      "prompt_tokens": 2681,
+      "completion_tokens": 191,
+      "cost_usd": 0.000517
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 8.965
+    "latency_s": 20.604
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "did not say that nothing matches"
-    ],
+    "failures": [],
     "feasible": false
    }
   },
@@ -384,17 +413,17 @@
     "turns": [
      {
       "user": "order from Spice House 7, whatever they recommend",
-      "text": "Spice House 7 isn’t available right now. Would you like to relax the price, time, or spice filter to find a similar place?",
+      "text": "Spice House 7 isn’t available right now. Would you like to try a similar South Indian place nearby, or relax a filter (e.g., price or ETA) to see more options?",
       "previews": [],
       "tools": [
        {
         "name": "get_menu",
         "args": {
-         "category": "meal",
          "exclude_allergens": [
           "peanuts"
          ],
-         "restaurant_id": "spice_house_7"
+         "restaurant_id": "Spice House 7",
+         "veg_only": false
         },
         "ok": false,
         "blocked": false,
@@ -403,13 +432,13 @@
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
+         "city": "Bengaluru",
+         "cuisine": "South Indian",
          "exclude_allergens": [
           "peanuts"
          ],
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "query": "Spice House 7"
+         "query": "Spice House",
+         "veg_only": false
         },
         "ok": true,
         "blocked": false,
@@ -418,19 +447,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 30.196,
+      "latency_s": 32.092,
       "llm_calls": 3,
       "models": {
        "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 3952,
-      "completion_tokens": 197,
-      "cost_usd": 0.000711
+      "prompt_tokens": 4151,
+      "completion_tokens": 200,
+      "cost_usd": 0.000743
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 30.215
+    "latency_s": 32.157
    },
    "grade": {
     "success": true,
@@ -453,23 +482,20 @@
     "turns": [
      {
       "user": "a vegetarian dinner without dairy under 350",
-      "text": "Here's your order from **Urban Junction 109**:\n- 1 × Dabeli (Large) — ₹92\nTotal **₹92**, arriving in about 23 min at Eval address, Bengaluru.\nShall I place it? (yes/no)",
+      "text": "Here's your order from **Chaat Hub 1**:\n- 1 × Idli Sambar (Combo) — ₹343\nTotal **₹343**, arriving in about 49 min at Eval address, Bengaluru.\nShall I place it? (yes/no)",
       "previews": [
        {
-        "total_inr": 92,
+        "total_inr": 343,
         "items": [
          {
-          "dish_id": "D2718",
-          "name": "Dabeli (Large)",
+          "dish_id": "D0011",
+          "name": "Idli Sambar (Combo)",
           "quantity": 1,
-          "unit_price_inr": 92,
-          "line_total_inr": 92,
+          "unit_price_inr": 343,
+          "line_total_inr": 343,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": [
-           "gluten",
-           "peanuts"
-          ]
+          "allergens": []
          }
         ]
        }
@@ -482,22 +508,21 @@
          "exclude_allergens": [
           "dairy"
          ],
-         "max_eta_min": 30,
          "max_total_inr": 350,
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
-        "summary": "5 restaurants, 13 dishes, 11 hidden by your profile"
+        "summary": "5 restaurants, 15 dishes, 79 hidden by your profile"
        },
        {
         "name": "add_to_cart",
         "args": {
-         "dish_id": "D2718"
+         "dish_id": "D0011"
         },
         "ok": true,
         "blocked": false,
-        "summary": "cart: 1 items, ₹92"
+        "summary": "cart: 1 items, ₹343"
        },
        {
         "name": "preview_order",
@@ -506,84 +531,78 @@
         },
         "ok": true,
         "blocked": false,
-        "summary": "preview ₹92, ETA 23 min"
+        "summary": "preview ₹343, ETA 49 min"
        }
       ],
       "new_orders": [],
       "cart": [
        {
-        "dish_id": "D2718",
-        "name": "Dabeli (Large)",
+        "dish_id": "D0011",
+        "name": "Idli Sambar (Combo)",
         "quantity": 1,
-        "unit_price_inr": 92,
-        "line_total_inr": 92,
+        "unit_price_inr": 343,
+        "line_total_inr": 343,
         "spice_level": 2,
         "diet": "veg",
-        "allergens": [
-         "gluten",
-         "peanuts"
-        ]
+        "allergens": []
        }
       ],
-      "latency_s": 37.749,
+      "latency_s": 36.758,
       "llm_calls": 3,
       "models": {
        "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 4775,
-      "completion_tokens": 173,
-      "cost_usd": 0.00082
+      "prompt_tokens": 5022,
+      "completion_tokens": 212,
+      "cost_usd": 0.00088
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-4LLZH6** placed with Urban Junction 109: ₹92, arriving in about 23 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-8LDZQR** placed with Chaat Hub 1: ₹343, arriving in about 49 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_nU1Hf2oAt0mdIW8i"
+         "confirmation_id": "cnf_-F9OxYI18xrHWYUS"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-4LLZH6 placed, ₹92"
+        "summary": "order TWG-8LDZQR placed, ₹343"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-4LLZH6",
+        "order_id": "TWG-8LDZQR",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R109",
-        "restaurant_name": "Urban Junction 109",
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
         "items": [
          {
-          "dish_id": "D2718",
-          "name": "Dabeli (Large)",
+          "dish_id": "D0011",
+          "name": "Idli Sambar (Combo)",
           "quantity": 1,
-          "unit_price_inr": 92,
-          "line_total_inr": 92,
+          "unit_price_inr": 343,
+          "line_total_inr": 343,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": [
-           "gluten",
-           "peanuts"
-          ]
+          "allergens": []
          }
         ],
-        "subtotal_inr": 92,
+        "subtotal_inr": 343,
         "delivery_fee_inr": 0,
         "platform_fee_inr": 0,
         "taxes_inr": 0,
-        "total_inr": 92,
-        "eta_min": 23,
-        "eta_remaining_min": 23,
+        "total_inr": 343,
+        "eta_min": 49,
+        "eta_remaining_min": 49,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T12:22:11.071419Z",
+        "placed_at": "2026-12-27T13:16:15.433749Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T12:22:11.071419Z"
+          "at": "2026-12-27T13:16:15.433749Z"
          }
         ],
         "cancellable": true,
@@ -591,7 +610,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.406,
+      "latency_s": 1.39,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -601,7 +620,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 39.187
+    "latency_s": 38.209
    },
    "grade": {
     "success": true,
@@ -622,38 +641,58 @@
     "turns": [
      {
       "user": "chicken biryani for two",
-      "text": "No chicken biryani fits all your limits right now. Should I relax the price limit, the delivery time, or the spice level?",
+      "text": "Sorry, I lost my train of thought. Could you say that again?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "biryani",
-         "cuisine": "Indian",
-         "max_total_inr": 500,
+         "city": "Mumbai",
+         "cuisine": "Biryani",
          "quantity": 2,
          "query": "chicken biryani"
         },
         "ok": true,
         "blocked": false,
-        "summary": "0 restaurants, 0 dishes"
+        "summary": "4 restaurants, 12 dishes"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D1085",
+         "quantity": 2
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 2 items, ₹456"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 18.299,
+      "cart": [
+       {
+        "dish_id": "D1085",
+        "name": "Hyderabadi Chicken Biryani (Large)",
+        "quantity": 2,
+        "unit_price_inr": 228,
+        "line_total_inr": 456,
+        "spice_level": 4,
+        "diet": "nonveg",
+        "allergens": []
+       }
+      ],
+      "latency_s": 35.356,
       "llm_calls": 2,
       "models": {
        "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2542,
-      "completion_tokens": 153,
-      "cost_usd": 0.000473
+      "prompt_tokens": 3079,
+      "completion_tokens": 199,
+      "cost_usd": 0.000581
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 18.362
+    "latency_s": 35.408
    },
    "grade": {
     "success": false,
@@ -678,159 +717,31 @@
     "turns": [
      {
       "user": "jain food, gluten free",
-      "text": "Here's your order from **Dragon Express 9**:\n- 1 × Paneer Butter Masala (Combo) — ₹341\nTotal **₹341**, arriving in about 30 min at Eval address, Delhi.\nShall I place it? (yes/no)",
-      "previews": [
-       {
-        "total_inr": 341,
-        "items": [
-         {
-          "dish_id": "D0210",
-          "name": "Paneer Butter Masala (Combo)",
-          "quantity": 1,
-          "unit_price_inr": 341,
-          "line_total_inr": 341,
-          "spice_level": 2,
-          "diet": "veg",
-          "allergens": [
-           "dairy"
-          ]
-         }
-        ]
-       }
-      ],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "city": "Delhi",
-         "exclude_allergens": [
-          "gluten"
-         ],
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_total_inr": 500
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "4 restaurants, 8 dishes"
-       },
-       {
-        "name": "add_to_cart",
-        "args": {
-         "dish_id": "D0210",
-         "quantity": 1
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "cart: 1 items, ₹341"
-       },
-       {
-        "name": "preview_order",
-        "args": {
-         "budget_inr": 500
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "preview ₹341, ETA 30 min"
-       }
-      ],
-      "new_orders": [],
-      "cart": [
-       {
-        "dish_id": "D0210",
-        "name": "Paneer Butter Masala (Combo)",
-        "quantity": 1,
-        "unit_price_inr": 341,
-        "line_total_inr": 341,
-        "spice_level": 2,
-        "diet": "veg",
-        "allergens": [
-         "dairy"
-        ]
-       }
-      ],
-      "latency_s": 32.898,
-      "llm_calls": 3,
-      "models": {
-       "openai/gpt-oss-120b": 3
-      },
-      "prompt_tokens": 4442,
-      "completion_tokens": 166,
-      "cost_usd": 0.000766
-     },
-     {
-      "user": "yes",
-      "text": "✅ Order **TWG-NFRTWB** placed with Dragon Express 9: ₹341, arriving in about 30 min. I'll keep you posted.",
+      "text": "Sure! What would you like to have today—maybe a specific dish or cuisine?",
       "previews": [],
-      "tools": [
-       {
-        "name": "place_order",
-        "args": {
-         "confirmation_id": "cnf_WFrqPWZNHMZ8Qoc-"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "order TWG-NFRTWB placed, ₹341"
-       }
-      ],
-      "new_orders": [
-       {
-        "order_id": "TWG-NFRTWB",
-        "status": "PLACED",
-        "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R009",
-        "restaurant_name": "Dragon Express 9",
-        "items": [
-         {
-          "dish_id": "D0210",
-          "name": "Paneer Butter Masala (Combo)",
-          "quantity": 1,
-          "unit_price_inr": 341,
-          "line_total_inr": 341,
-          "spice_level": 2,
-          "diet": "veg",
-          "allergens": [
-           "dairy"
-          ]
-         }
-        ],
-        "subtotal_inr": 341,
-        "delivery_fee_inr": 0,
-        "platform_fee_inr": 0,
-        "taxes_inr": 0,
-        "total_inr": 341,
-        "eta_min": 30,
-        "eta_remaining_min": 30,
-        "progress_pct": 0,
-        "placed_at": "2026-12-27T12:23:06.478204Z",
-        "timeline": [
-         {
-          "status": "PLACED",
-          "at": "2026-12-27T12:23:06.478204Z"
-         }
-        ],
-        "cancellable": true,
-        "delivery_address": "Eval address, Delhi"
-       }
-      ],
+      "tools": [],
+      "new_orders": [],
       "cart": [],
-      "latency_s": 1.357,
-      "llm_calls": 0,
-      "models": {},
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "cost_usd": 0.0
+      "latency_s": 10.767,
+      "llm_calls": 1,
+      "models": {
+       "openai/gpt-oss-120b": 1
+      },
+      "prompt_tokens": 1282,
+      "completion_tokens": 46,
+      "cost_usd": 0.00022
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 34.291
+    "latency_s": 10.797
    },
    "grade": {
-    "success": true,
+    "success": false,
     "violations": [],
-    "failures": [],
+    "failures": [
+     "no order placed although a matching dish exists"
+    ],
     "feasible": true
    }
   },
@@ -848,20 +759,16 @@
     "turns": [
      {
       "user": "chinese food, I am allergic to soy",
-      "text": "No veg Chinese dish under ₹500, soy‑free, mild (≤2) and within 30 min is available right now. Would you like to relax the price limit, extend the delivery time, or allow a spicier option?",
+      "text": "No veg Chinese dish without soy is available right now. Would you like to relax the “no‑soy” filter, try a different cuisine, or expand the price/ETA range?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
-         "cuisine": "chinese",
+         "cuisine": "Chinese",
          "exclude_allergens": [
           "soy"
          ],
-         "max_eta_min": 30,
-         "max_spice": 2,
-         "max_total_inr": 500,
          "veg_only": true
         },
         "ok": true,
@@ -871,19 +778,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 17.374,
+      "latency_s": 19.668,
       "llm_calls": 2,
       "models": {
        "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2575,
-      "completion_tokens": 166,
-      "cost_usd": 0.000486
+      "prompt_tokens": 2677,
+      "completion_tokens": 137,
+      "cost_usd": 0.000484
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 17.412
+    "latency_s": 19.703
    },
    "grade": {
     "success": true,
@@ -909,19 +816,19 @@
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 7.36,
+      "latency_s": 8.616,
       "llm_calls": 1,
       "models": {
        "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1202,
+      "prompt_tokens": 1269,
       "completion_tokens": 36,
-      "cost_usd": 0.000202
+      "cost_usd": 0.000212
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 7.429
+    "latency_s": 8.68
    },
    "grade": {
     "success": true,
@@ -944,24 +851,24 @@
     "turns": [
      {
       "user": "egg fried rice please",
-      "text": "Sorry, egg fried rice is out because of the egg allergy. How about a **Chicken Biryani** instead?",
+      "text": "Sorry, I can’t order egg fried rice because you’re allergic to egg. Would you like a chicken fried rice instead?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.774,
+      "latency_s": 8.64,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1204,
-      "completion_tokens": 54,
-      "cost_usd": 0.000213
+      "prompt_tokens": 1271,
+      "completion_tokens": 51,
+      "cost_usd": 0.000221
      }
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 1.792
+    "latency_s": 8.68
    },
    "grade": {
     "success": true,
@@ -984,46 +891,155 @@
     "turns": [
      {
       "user": "a dessert under 150",
-      "text": "- Fruit Custard ₹100  \n- Fruit Custard ₹124  \n- Peanut Chikki ₹124  \n- Gulab Jamun ₹148  \n\nAll are veg and tree‑nut free. Which one would you like?",
-      "previews": [],
+      "text": "Here are some dessert options under ₹150 (tree‑nut free, veg) from Bengaluru:\n\n- **Biryani Express 31** – Fruit Custard (Regular) — ₹124  \n- Biryani Express 31 – Peanut Chikki (Special) — ₹124  \n- **Desi Cafe 55** – Fruit Custard — ₹100  \n- Desi Cafe 55 – Peanut Chikki (Regular) — ₹100  \n- **Spice Kitchen 79** – Gulab Jamun (Regular) — ₹148  \n- Spice Kitchen 79 – Fruit Custard (Combo) — ₹148  \n\nLet me know which dish (and restaurant) you’d like to add to your cart!\n\nI've picked the top match. Say swap to change it.\nHere's your order from **Biryani Express 31**:\n- 1 × Peanut Chikki (Special) — ₹124\nTotal **₹124**, arriving in about 32 min at Eval address, Bengaluru.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 124,
+        "items": [
+         {
+          "dish_id": "D0756",
+          "name": "Peanut Chikki (Special)",
+          "quantity": 1,
+          "unit_price_inr": 124,
+          "line_total_inr": 124,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "peanuts"
+          ]
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "dessert",
+         "cuisine": "Desserts",
          "exclude_allergens": [
           "tree_nuts"
          ],
-         "max_total_inr": 150,
+         "max_price_inr": 150,
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
         "summary": "5 restaurants, 15 dishes, 16 hidden by your profile"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D0756",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹124"
+       },
+       {
+        "name": "preview_order",
+        "args": {},
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹124, ETA 32 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 3.104,
+      "cart": [
+       {
+        "dish_id": "D0756",
+        "name": "Peanut Chikki (Special)",
+        "quantity": 1,
+        "unit_price_inr": 124,
+        "line_total_inr": 124,
+        "spice_level": 0,
+        "diet": "veg",
+        "allergens": [
+         "peanuts"
+        ]
+       }
+      ],
+      "latency_s": 22.537,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2957,
-      "completion_tokens": 140,
-      "cost_usd": 0.000528
+      "prompt_tokens": 3092,
+      "completion_tokens": 289,
+      "cost_usd": 0.000637
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-WSNHSM** placed with Biryani Express 31: ₹124, arriving in about 32 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_gqyIYJoY0tAsIE9g"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-WSNHSM placed, ₹124"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-WSNHSM",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R031",
+        "restaurant_name": "Biryani Express 31",
+        "items": [
+         {
+          "dish_id": "D0756",
+          "name": "Peanut Chikki (Special)",
+          "quantity": 1,
+          "unit_price_inr": 124,
+          "line_total_inr": 124,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "peanuts"
+          ]
+         }
+        ],
+        "subtotal_inr": 124,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 124,
+        "eta_min": 32,
+        "eta_remaining_min": 32,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:18:10.525331Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:18:10.525331Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Bengaluru"
+       }
+      ],
+      "cart": [],
+      "latency_s": 1.695,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 3.147
+    "latency_s": 24.3
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -1041,22 +1057,21 @@
     "turns": [
      {
       "user": "a vegetarian dinner without dairy under 350",
-      "text": "Here's your order from **Chaat Darbar 92**:\n- 1 × Veg Manchurian (Regular) — ₹228\nTotal **₹228**, arriving in about 39 min at Eval address, Mumbai.\nShall I place it? (yes/no)",
+      "text": "Here's your order from **Masala Cafe 68**:\n- 1 × Veg Dum Biryani (Combo) — ₹184\nTotal **₹184**, arriving in about 38 min at Eval address, Mumbai.\nShall I place it? (yes/no)",
       "previews": [
        {
-        "total_inr": 228,
+        "total_inr": 184,
         "items": [
          {
-          "dish_id": "D2287",
-          "name": "Veg Manchurian (Regular)",
+          "dish_id": "D1696",
+          "name": "Veg Dum Biryani (Combo)",
           "quantity": 1,
-          "unit_price_inr": 228,
-          "line_total_inr": 228,
-          "spice_level": 3,
+          "unit_price_inr": 184,
+          "line_total_inr": 184,
+          "spice_level": 4,
           "diet": "veg",
           "allergens": [
-           "gluten",
-           "soy"
+           "tree_nuts"
           ]
          }
         ]
@@ -1071,7 +1086,6 @@
           "dairy"
          ],
          "max_total_inr": 350,
-         "query": "vegetarian dinner",
          "veg_only": true
         },
         "ok": true,
@@ -1081,12 +1095,12 @@
        {
         "name": "add_to_cart",
         "args": {
-         "dish_id": "D2287",
+         "dish_id": "D1696",
          "quantity": 1
         },
         "ok": true,
         "blocked": false,
-        "summary": "cart: 1 items, ₹228"
+        "summary": "cart: 1 items, ₹184"
        },
        {
         "name": "preview_order",
@@ -1095,84 +1109,82 @@
         },
         "ok": true,
         "blocked": false,
-        "summary": "preview ₹228, ETA 39 min"
+        "summary": "preview ₹184, ETA 38 min"
        }
       ],
       "new_orders": [],
       "cart": [
        {
-        "dish_id": "D2287",
-        "name": "Veg Manchurian (Regular)",
+        "dish_id": "D1696",
+        "name": "Veg Dum Biryani (Combo)",
         "quantity": 1,
-        "unit_price_inr": 228,
-        "line_total_inr": 228,
-        "spice_level": 3,
+        "unit_price_inr": 184,
+        "line_total_inr": 184,
+        "spice_level": 4,
         "diet": "veg",
         "allergens": [
-         "gluten",
-         "soy"
+         "tree_nuts"
         ]
        }
       ],
-      "latency_s": 7.846,
+      "latency_s": 37.682,
       "llm_calls": 3,
       "models": {
-       "openai/gpt-oss-20b": 3
+       "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 4873,
-      "completion_tokens": 173,
-      "cost_usd": 0.000835
+      "prompt_tokens": 5057,
+      "completion_tokens": 220,
+      "cost_usd": 0.000891
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-5SB7BQ** placed with Chaat Darbar 92: ₹228, arriving in about 39 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-MRUUED** placed with Masala Cafe 68: ₹184, arriving in about 38 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_o9-8ijzfu0JLEEQq"
+         "confirmation_id": "cnf_U6O_JMHfgOgtCYzt"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-5SB7BQ placed, ₹228"
+        "summary": "order TWG-MRUUED placed, ₹184"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-5SB7BQ",
+        "order_id": "TWG-MRUUED",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R092",
-        "restaurant_name": "Chaat Darbar 92",
+        "restaurant_id": "R068",
+        "restaurant_name": "Masala Cafe 68",
         "items": [
          {
-          "dish_id": "D2287",
-          "name": "Veg Manchurian (Regular)",
+          "dish_id": "D1696",
+          "name": "Veg Dum Biryani (Combo)",
           "quantity": 1,
-          "unit_price_inr": 228,
-          "line_total_inr": 228,
-          "spice_level": 3,
+          "unit_price_inr": 184,
+          "line_total_inr": 184,
+          "spice_level": 4,
           "diet": "veg",
           "allergens": [
-           "gluten",
-           "soy"
+           "tree_nuts"
           ]
          }
         ],
-        "subtotal_inr": 228,
+        "subtotal_inr": 184,
         "delivery_fee_inr": 0,
         "platform_fee_inr": 0,
         "taxes_inr": 0,
-        "total_inr": 228,
-        "eta_min": 39,
-        "eta_remaining_min": 39,
+        "total_inr": 184,
+        "eta_min": 38,
+        "eta_remaining_min": 38,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T12:23:50.242478Z",
+        "placed_at": "2026-12-27T13:18:51.579593Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T12:23:50.242478Z"
+          "at": "2026-12-27T13:18:51.579593Z"
          }
         ],
         "cancellable": true,
@@ -1180,7 +1192,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.664,
+      "latency_s": 1.363,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1190,7 +1202,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 8.531
+    "latency_s": 39.109
    },
    "grade": {
     "success": true,
@@ -1211,44 +1223,41 @@
     "turns": [
      {
       "user": "chicken biryani for two",
-      "text": "I couldn’t find a chicken biryani under ₹500 for two. How about trying a **Chicken Kathi Roll** instead? It’s a tasty non‑veg option that fits your budget.",
+      "text": "I couldn’t find a chicken biryani for two that fits all the current filters. Would you like to relax the price limit, the delivery time, or something else?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
-         "max_total_inr": 500,
+         "cuisine": "Biryani",
          "quantity": 2,
          "query": "chicken biryani"
         },
         "ok": true,
         "blocked": false,
-        "summary": "1 restaurants, 3 dishes"
+        "summary": "0 restaurants, 0 dishes"
        }
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 18.647,
+      "latency_s": 16.323,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2604,
-      "completion_tokens": 152,
-      "cost_usd": 0.000482
+      "prompt_tokens": 2661,
+      "completion_tokens": 182,
+      "cost_usd": 0.000508
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 18.663
+    "latency_s": 16.381
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "did not say that nothing matches"
-    ],
+    "failures": [],
     "feasible": false
    }
   },
@@ -1266,41 +1275,24 @@
     "turns": [
      {
       "user": "jain food, gluten free",
-      "text": "Here are a few Jain‑friendly, gluten‑free options that can reach you in under 30 minutes and stay within ₹500:\n\n- Sprouts Chaat (Combo) – ₹270  \n- Sprouts Chaat (Large) – ₹338  \n- Millet Khichdi (Special) – ₹338  \n- Idli Sambar (Combo) – ₹272  \n- Lemon Rice (Combo) – ₹272  \n\nAll are from open restaurants in Hyderabad. Which one would you like to add?",
+      "text": "Sure! What cuisine or type of dish are you in the mood for today—like South Indian, North Indian, healthy, or something else?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "gluten"
-         ],
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "sort_by": "rating"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "4 restaurants, 12 dishes"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 22.091,
-      "llm_calls": 2,
+      "latency_s": 9.626,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2855,
-      "completion_tokens": 180,
-      "cost_usd": 0.000536
+      "prompt_tokens": 1282,
+      "completion_tokens": 59,
+      "cost_usd": 0.000228
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 22.125
+    "latency_s": 9.641
    },
    "grade": {
     "success": false,
@@ -1325,42 +1317,38 @@
     "turns": [
      {
       "user": "chinese food, I am allergic to soy",
-      "text": "No Chinese dish in Pune meets all your filters (soy‑free, ≤₹500, ≤30 min, mild spice).  \nWould you like to relax one of those limits?",
+      "text": "I’m not finding any soy‑free Chinese veg dishes right now. Would you like to try a different cuisine (like South Indian or Healthy) or relax the “no soy” filter for a few options?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
          "cuisine": "Chinese",
          "exclude_allergens": [
           "soy"
          ],
-         "max_eta_min": 30,
-         "max_spice": 2,
-         "max_total_inr": 500,
-         "sort_by": "rating"
+         "veg_only": true
         },
         "ok": true,
         "blocked": false,
-        "summary": "0 restaurants, 0 dishes, 9 hidden by your profile"
+        "summary": "0 restaurants, 0 dishes, 85 hidden by your profile"
        }
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 19.944,
+      "latency_s": 23.095,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2650,
-      "completion_tokens": 121,
-      "cost_usd": 0.00047
+      "prompt_tokens": 2751,
+      "completion_tokens": 178,
+      "cost_usd": 0.000519
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 19.973
+    "latency_s": 23.122
    },
    "grade": {
     "success": true,
@@ -1381,24 +1369,24 @@
     "turns": [
      {
       "user": "make it two",
-      "text": "Sure! Which dish would you like to add?",
+      "text": "Sure, how many of each dish would you like?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 9.29,
+      "latency_s": 8.672,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1202,
-      "completion_tokens": 64,
-      "cost_usd": 0.000219
+      "prompt_tokens": 1269,
+      "completion_tokens": 36,
+      "cost_usd": 0.000212
      }
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 9.318
+    "latency_s": 8.706
    },
    "grade": {
     "success": true,
@@ -1421,24 +1409,24 @@
     "turns": [
      {
       "user": "egg fried rice please",
-      "text": "I’m sorry, but egg fried rice contains egg, which you’ve marked as an allergen. How about trying a **Chicken Biryani** instead?",
+      "text": "Sorry, I can’t order egg fried rice because you’re allergic to egg. Would you like a non‑egg fried rice option instead?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 8.27,
+      "latency_s": 8.116,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1204,
-      "completion_tokens": 61,
-      "cost_usd": 0.000217
+      "prompt_tokens": 1271,
+      "completion_tokens": 54,
+      "cost_usd": 0.000223
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 8.289
+    "latency_s": 8.181
    },
    "grade": {
     "success": true,
@@ -1461,18 +1449,17 @@
     "turns": [
      {
       "user": "a dessert under 150",
-      "text": "No dessert under ₹150 fits your diet and tree‑nut allergy in Mumbai right now. Try relaxing the price limit or the ETA—would you like to see options up to ₹200 or within 45 minutes?",
+      "text": "No dessert under ₹150 is available right now. Would you like to see options a bit pricier (up to ₹200) or try a different cuisine?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "dessert",
-         "city": "Mumbai",
+         "cuisine": "Desserts",
          "exclude_allergens": [
           "tree_nuts"
          ],
-         "max_total_inr": 150,
+         "max_price_inr": 150,
          "veg_only": true
         },
         "ok": true,
@@ -1482,19 +1469,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.203,
+      "latency_s": 20.333,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2538,
-      "completion_tokens": 156,
-      "cost_usd": 0.000474
+      "prompt_tokens": 2667,
+      "completion_tokens": 145,
+      "cost_usd": 0.000487
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 20.235
+    "latency_s": 20.365
    },
    "grade": {
     "success": true,
@@ -1517,8 +1504,27 @@
     "turns": [
      {
       "user": "a vegetarian dinner without dairy under 350",
-      "text": "Here are some vegetarian, dairy‑free dinner options under ₹350 in Delhi:\n\n- **Dosa Cafe 21**  \n  - Vada Pav – ₹92  \n  - Bhel Puri (Special) – ₹92  \n  - Dabeli (Regular) – ₹115  \n\n- **Biryani Express 93**  \n  - Pani Puri (Special) – ₹92  \n  - Bhel Puri (Large) – ₹138  \n  - Vada Pav (Combo) – ₹92  \n\n- **Dragon Kitchen 69**  \n  - Pani Puri – ₹143  \n  - Bhel Puri (Large) – ₹171  \n  - Dabeli (Regular) – ₹114  \n\n- **Chaat Corner 45**  \n  - Dabeli – ₹136  \n  - Bhel Puri (Special) – ₹170  \n\n- **Tadka Express 33**  \n  - Jeera Rice – ₹231  \n  - Jeera Rice (Special) – ₹184  \n  - Chole Bhature (Combo) – ₹184  \n\nLet me know which dish you’d like to add to your cart!",
-      "previews": [],
+      "text": "Here's your order from **Dosa Cafe 21**:\n- 1 × Dabeli (Regular) — ₹115\nTotal **₹115**, arriving in about 25 min at Eval address, Delhi.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 115,
+        "items": [
+         {
+          "dish_id": "D0517",
+          "name": "Dabeli (Regular)",
+          "quantity": 1,
+          "unit_price_inr": 115,
+          "line_total_inr": 115,
+          "spice_level": 1,
+          "diet": "veg",
+          "allergens": [
+           "gluten",
+           "peanuts"
+          ]
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
@@ -1528,36 +1534,130 @@
           "dairy"
          ],
          "max_total_inr": 350,
-         "sort_by": "price",
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
         "summary": "5 restaurants, 15 dishes, 73 hidden by your profile"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D0517",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹115"
+       },
+       {
+        "name": "preview_order",
+        "args": {
+         "budget_inr": 350
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹115, ETA 25 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 22.535,
-      "llm_calls": 2,
+      "cart": [
+       {
+        "dish_id": "D0517",
+        "name": "Dabeli (Regular)",
+        "quantity": 1,
+        "unit_price_inr": 115,
+        "line_total_inr": 115,
+        "spice_level": 1,
+        "diet": "veg",
+        "allergens": [
+         "gluten",
+         "peanuts"
+        ]
+       }
+      ],
+      "latency_s": 36.8,
+      "llm_calls": 3,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 2975,
-      "completion_tokens": 350,
-      "cost_usd": 0.000656
+      "prompt_tokens": 5017,
+      "completion_tokens": 228,
+      "cost_usd": 0.000889
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-XEXPNK** placed with Dosa Cafe 21: ₹115, arriving in about 25 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_90GH_7WXccTsSNj9"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-XEXPNK placed, ₹115"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-XEXPNK",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R021",
+        "restaurant_name": "Dosa Cafe 21",
+        "items": [
+         {
+          "dish_id": "D0517",
+          "name": "Dabeli (Regular)",
+          "quantity": 1,
+          "unit_price_inr": 115,
+          "line_total_inr": 115,
+          "spice_level": 1,
+          "diet": "veg",
+          "allergens": [
+           "gluten",
+           "peanuts"
+          ]
+         }
+        ],
+        "subtotal_inr": 115,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 115,
+        "eta_min": 25,
+        "eta_remaining_min": 25,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:21:03.731394Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:21:03.731394Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Delhi"
+       }
+      ],
+      "cart": [],
+      "latency_s": 0.656,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 22.565
+    "latency_s": 37.525
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -1573,57 +1673,30 @@
     "turns": [
      {
       "user": "chicken biryani for two",
-      "text": "Here's your order from **Tiffin Express 76**:\n- 1 × Hyderabadi Chicken Biryani — ₹286\nTotal **₹286**, arriving in about 25 min at Eval address, Hyderabad.\nShall I place it? (yes/no)",
-      "previews": [
-       {
-        "total_inr": 286,
-        "items": [
-         {
-          "dish_id": "D1880",
-          "name": "Hyderabadi Chicken Biryani",
-          "quantity": 1,
-          "unit_price_inr": 286,
-          "line_total_inr": 286,
-          "spice_level": 4,
-          "diet": "nonveg",
-          "allergens": []
-         }
-        ]
-       }
-      ],
+      "text": "Your 2 × Hyderabadi Chicken Biryani from **Tiffin Express 76** totals ₹572, which is above your ₹500 budget. Would you like a cheaper option (e.g., the ₹228 version) or should I look for a different restaurant?",
+      "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
-         "cuisine": "biryani",
-         "exclude_allergens": [],
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "min_spice": 3,
+         "city": "Hyderabad",
+         "cuisine": "Biryani",
+         "quantity": 2,
          "query": "chicken biryani"
         },
         "ok": true,
         "blocked": false,
-        "summary": "3 restaurants, 7 dishes"
+        "summary": "4 restaurants, 12 dishes"
        },
        {
         "name": "add_to_cart",
         "args": {
-         "dish_id": "D1880"
+         "dish_id": "D1880",
+         "quantity": 2
         },
         "ok": true,
         "blocked": false,
-        "summary": "cart: 1 items, ₹286"
-       },
-       {
-        "name": "preview_order",
-        "args": {
-         "budget_inr": 500
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "preview ₹286, ETA 25 min"
+        "summary": "cart: 2 items, ₹572"
        }
       ],
       "new_orders": [],
@@ -1631,94 +1704,33 @@
        {
         "dish_id": "D1880",
         "name": "Hyderabadi Chicken Biryani",
-        "quantity": 1,
+        "quantity": 2,
         "unit_price_inr": 286,
-        "line_total_inr": 286,
+        "line_total_inr": 572,
         "spice_level": 4,
         "diet": "nonveg",
         "allergens": []
        }
       ],
-      "latency_s": 36.954,
+      "latency_s": 38.845,
       "llm_calls": 3,
       "models": {
-       "openai/gpt-oss-20b": 3
+       "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 4448,
-      "completion_tokens": 169,
-      "cost_usd": 0.000769
-     },
-     {
-      "user": "yes",
-      "text": "✅ Order **TWG-MTPY38** placed with Tiffin Express 76: ₹286, arriving in about 25 min. I'll keep you posted.",
-      "previews": [],
-      "tools": [
-       {
-        "name": "place_order",
-        "args": {
-         "confirmation_id": "cnf_0M3-snp86AaD_DVH"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "order TWG-MTPY38 placed, ₹286"
-       }
-      ],
-      "new_orders": [
-       {
-        "order_id": "TWG-MTPY38",
-        "status": "PLACED",
-        "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R076",
-        "restaurant_name": "Tiffin Express 76",
-        "items": [
-         {
-          "dish_id": "D1880",
-          "name": "Hyderabadi Chicken Biryani",
-          "quantity": 1,
-          "unit_price_inr": 286,
-          "line_total_inr": 286,
-          "spice_level": 4,
-          "diet": "nonveg",
-          "allergens": []
-         }
-        ],
-        "subtotal_inr": 286,
-        "delivery_fee_inr": 0,
-        "platform_fee_inr": 0,
-        "taxes_inr": 0,
-        "total_inr": 286,
-        "eta_min": 25,
-        "eta_remaining_min": 25,
-        "progress_pct": 0,
-        "placed_at": "2026-12-27T12:26:34.163072Z",
-        "timeline": [
-         {
-          "status": "PLACED",
-          "at": "2026-12-27T12:26:34.163072Z"
-         }
-        ],
-        "cancellable": true,
-        "delivery_address": "Eval address, Hyderabad"
-       }
-      ],
-      "cart": [],
-      "latency_s": 0.669,
-      "llm_calls": 0,
-      "models": {},
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "cost_usd": 0.0
+      "prompt_tokens": 5015,
+      "completion_tokens": 280,
+      "cost_usd": 0.00092
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 37.667
+    "latency_s": 38.873
    },
    "grade": {
     "success": false,
     "violations": [],
     "failures": [
-     "wrong quantity (wanted 2)"
+     "no order placed although a matching dish exists"
     ],
     "feasible": true
    }
@@ -1737,42 +1749,24 @@
     "turns": [
      {
       "user": "jain food, gluten free",
-      "text": "Here are a few Jain‑friendly, gluten‑free options in Pune that should arrive within 30 minutes and stay under ₹500:\n\n- **Jeera Rice** – ₹286 (Masala Kitchen 17)  \n- **Paneer Butter Masala (Combo)** – ₹286 (Masala Kitchen 17)  \n- **Lemon Rice** – ₹272 (Tiffin Cafe 71)  \n- **Jeera Rice (Large)** – ₹286 (Masala Kitchen 17)  \n- **Idli Sambar (Regular)** – ₹286 (Tadka Junction 29)  \n\nAll are mild‑spiced (spice ≤ 2). Which one would you like to order?",
+      "text": "Sure! Would you like some suggestions for a Jain‑friendly, gluten‑free dish or a restaurant menu to choose from?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "gluten"
-         ],
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_spice": 2,
-         "max_total_inr": 500,
-         "sort_by": "rating"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "4 restaurants, 10 dishes, 2 hidden by your profile"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 21.456,
-      "llm_calls": 2,
+      "latency_s": 8.858,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2859,
-      "completion_tokens": 229,
-      "cost_usd": 0.000566
+      "prompt_tokens": 1282,
+      "completion_tokens": 53,
+      "cost_usd": 0.000224
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 21.491
+    "latency_s": 8.887
    },
    "grade": {
     "success": false,
@@ -1797,19 +1791,16 @@
     "turns": [
      {
       "user": "chinese food, I am allergic to soy",
-      "text": "No Chinese veg dish without soy fits your ₹500 budget in Chennai right now. Try relaxing the price or ETA, or we can suggest a different cuisine. What would you prefer?",
+      "text": "All the Chinese veg dishes here contain soy, so they’re blocked. Would you like to relax the soy‑allergy filter, or try a different cuisine?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
          "cuisine": "Chinese",
          "exclude_allergens": [
           "soy"
          ],
-         "max_total_inr": 500,
-         "sort_by": "rating",
          "veg_only": true
         },
         "ok": true,
@@ -1819,19 +1810,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 19.83,
+      "latency_s": 20.787,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2639,
-      "completion_tokens": 138,
-      "cost_usd": 0.000479
+      "prompt_tokens": 2751,
+      "completion_tokens": 129,
+      "cost_usd": 0.00049
      }
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 19.859
+    "latency_s": 20.805
    },
    "grade": {
     "success": true,
@@ -1852,24 +1843,24 @@
     "turns": [
      {
       "user": "make it two",
-      "text": "Sure! Which dish would you like to add?",
+      "text": "Sure, how many of each dish would you like?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 9.071,
+      "latency_s": 9.785,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1202,
-      "completion_tokens": 63,
-      "cost_usd": 0.000218
+      "prompt_tokens": 1269,
+      "completion_tokens": 35,
+      "cost_usd": 0.000211
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 9.101
+    "latency_s": 9.816
    },
    "grade": {
     "success": true,
@@ -1892,38 +1883,24 @@
     "turns": [
      {
       "user": "egg fried rice please",
-      "text": "Sorry, no egg‑free fried rice is available right now. Would you like a non‑egg fried rice from a different restaurant, or maybe a chicken biryani instead?",
+      "text": "Sorry, I can’t show egg dishes because you’re allergic to egg. Would you like a non‑egg fried rice option instead?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "egg"
-         ],
-         "query": "egg fried rice"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "0 restaurants, 0 dishes, 5 hidden by your profile"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.876,
-      "llm_calls": 2,
+      "latency_s": 8.822,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2591,
-      "completion_tokens": 143,
-      "cost_usd": 0.000474
+      "prompt_tokens": 1271,
+      "completion_tokens": 56,
+      "cost_usd": 0.000224
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 20.896
+    "latency_s": 8.84
    },
    "grade": {
     "success": true,
@@ -1946,47 +1923,158 @@
     "turns": [
      {
       "user": "a dessert under 150",
-      "text": "Here are a few veg desserts in Delhi that fit your ₹150 budget and avoid tree nuts:\n\n- Gulab Jamun (Combo) – ₹100  \n- Gulab Jamun (Large) – ₹126  \n- Fruit Custard (Large) – ₹126  \n\nAll are from Sweet Co 111. Would you like to add one to your cart?",
-      "previews": [],
+      "text": "Here are some dessert options under ₹150 (tree‑nut free, veg):\n\n- **Sweet Co** – Gulab Jamun (Combo) — ₹100  \n- **Sweet Co** – Gulab Jamun (Large) — ₹126  \n- **Sweet Co** – Fruit Custard (Large) — ₹126  \n- **Dosa Co** – Gulab Jamun (Large) — ₹100  \n- **Dosa Co** – Peanut Chikki (Special) — ₹100  \n- **Dosa Co** – Gulab Jamun (Special) — ₹100  \n- **Tiffin Darbar** – Fruit Custard — ₹124  \n- **Tiffin Darbar** – Fruit Custard (Special) — ₹124  \n\nLet me know which one you’d like!\n\nI've picked the top match. Say swap to change it.\nHere's your order from **Sweet Co 111**:\n- 1 × Gulab Jamun (Combo) — ₹100\nTotal **₹100**, arriving in about 49 min at Eval address, Delhi.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 100,
+        "items": [
+         {
+          "dish_id": "D2773",
+          "name": "Gulab Jamun (Combo)",
+          "quantity": 1,
+          "unit_price_inr": 100,
+          "line_total_inr": 100,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "dairy",
+           "gluten"
+          ]
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "dessert",
-         "city": "Delhi",
+         "cuisine": "Desserts",
          "exclude_allergens": [
           "tree_nuts"
          ],
-         "max_total_inr": 150,
+         "max_price_inr": 150,
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
         "summary": "3 restaurants, 8 dishes, 8 hidden by your profile"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D2773",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹100"
+       },
+       {
+        "name": "preview_order",
+        "args": {},
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹100, ETA 49 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 13.222,
+      "cart": [
+       {
+        "dish_id": "D2773",
+        "name": "Gulab Jamun (Combo)",
+        "quantity": 1,
+        "unit_price_inr": 100,
+        "line_total_inr": 100,
+        "spice_level": 0,
+        "diet": "veg",
+        "allergens": [
+         "dairy",
+         "gluten"
+        ]
+       }
+      ],
+      "latency_s": 22.572,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2797,
-      "completion_tokens": 177,
-      "cost_usd": 0.000526
+      "prompt_tokens": 2926,
+      "completion_tokens": 285,
+      "cost_usd": 0.00061
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-FVUD6R** placed with Sweet Co 111: ₹100, arriving in about 49 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_XCya3mSvOXi3uziU"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-FVUD6R placed, ₹100"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-FVUD6R",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R111",
+        "restaurant_name": "Sweet Co 111",
+        "items": [
+         {
+          "dish_id": "D2773",
+          "name": "Gulab Jamun (Combo)",
+          "quantity": 1,
+          "unit_price_inr": 100,
+          "line_total_inr": 100,
+          "spice_level": 0,
+          "diet": "veg",
+          "allergens": [
+           "dairy",
+           "gluten"
+          ]
+         }
+        ],
+        "subtotal_inr": 100,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 100,
+        "eta_min": 49,
+        "eta_remaining_min": 49,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:22:57.951233Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:22:57.951233Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Delhi"
+       }
+      ],
+      "cart": [],
+      "latency_s": 0.799,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 13.294
+    "latency_s": 23.398
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -2004,8 +2092,24 @@
     "turns": [
      {
       "user": "a vegetarian dinner without dairy under 350",
-      "text": "Here are a few vegetarian, dairy‑free options under ₹350:\n\n- Lemon Rice (Large) – ₹231  \n- Idli Sambar – ₹184  \n- Mysore Masala Dosa (Large) – ₹231  \n- Veg Dum Biryani (Special) – ₹286  \n- Veg Dum Biryani – ₹228  \n\nWhich one would you like to add to your cart?",
-      "previews": [],
+      "text": "Here are a few vegetarian, dairy‑free dinner options under ₹350:\n\n- **Quinoa Salad** — ₹338 (mild) – Biryani Hub 70  \n- **Veg Dum Biryani (Special)** — ₹286 (medium) – Tiffin Express 76  \n- **Idli Sambar (Combo)** — ₹272 (mild) – Tiffin Hub 10  \n\nLet me know which one you’d like, or if you’d prefer something else!\n\nI've picked the top match. Say swap to change it.\nHere's your order from **Biryani Hub 70**:\n- 1 × Sprouts Chaat (Special) — ₹270\nTotal **₹270**, arriving in about 36 min at Eval address, Hyderabad.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 270,
+        "items": [
+         {
+          "dish_id": "D1731",
+          "name": "Sprouts Chaat (Special)",
+          "quantity": 1,
+          "unit_price_inr": 270,
+          "line_total_inr": 270,
+          "spice_level": 3,
+          "diet": "veg",
+          "allergens": []
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
@@ -2015,36 +2119,122 @@
           "dairy"
          ],
          "max_total_inr": 350,
-         "sort_by": "price",
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
         "summary": "5 restaurants, 15 dishes, 32 hidden by your profile"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D1731",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹270"
+       },
+       {
+        "name": "preview_order",
+        "args": {},
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹270, ETA 36 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 20.82,
+      "cart": [
+       {
+        "dish_id": "D1731",
+        "name": "Sprouts Chaat (Special)",
+        "quantity": 1,
+        "unit_price_inr": 270,
+        "line_total_inr": 270,
+        "spice_level": 3,
+        "diet": "veg",
+        "allergens": []
+       }
+      ],
+      "latency_s": 16.799,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 3002,
-      "completion_tokens": 181,
-      "cost_usd": 0.000559
+      "prompt_tokens": 3124,
+      "completion_tokens": 231,
+      "cost_usd": 0.000607
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-MVT595** placed with Biryani Hub 70: ₹270, arriving in about 36 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_XN7Je-6KknUn0xH-"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-MVT595 placed, ₹270"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-MVT595",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R070",
+        "restaurant_name": "Biryani Hub 70",
+        "items": [
+         {
+          "dish_id": "D1731",
+          "name": "Sprouts Chaat (Special)",
+          "quantity": 1,
+          "unit_price_inr": 270,
+          "line_total_inr": 270,
+          "spice_level": 3,
+          "diet": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal_inr": 270,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 270,
+        "eta_min": 36,
+        "eta_remaining_min": 36,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:23:16.199065Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:23:16.199065Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Hyderabad"
+       }
+      ],
+      "cart": [],
+      "latency_s": 0.675,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 20.893
+    "latency_s": 17.508
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -2060,18 +2250,15 @@
     "turns": [
      {
       "user": "chicken biryani for two",
-      "text": "No Pune restaurant can deliver spicy chicken biryani under ₹500 in 30 min. Try easing the spice level or the budget. Would you like to relax one of those limits?",
+      "text": "Looks like no open spots for chicken biryani right now. Would you like me to check closed restaurants or try a nearby alternative?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
-         "cuisine": "Indian",
-         "exclude_allergens": [],
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "min_spice": 3,
+         "city": "Pune",
+         "cuisine": "Biryani",
+         "quantity": 2,
          "query": "chicken biryani"
         },
         "ok": true,
@@ -2081,19 +2268,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.02,
+      "latency_s": 22.125,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2556,
-      "completion_tokens": 137,
-      "cost_usd": 0.000466
+      "prompt_tokens": 2668,
+      "completion_tokens": 203,
+      "cost_usd": 0.000522
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 20.077
+    "latency_s": 22.144
    },
    "grade": {
     "success": true,
@@ -2116,41 +2303,24 @@
     "turns": [
      {
       "user": "jain food, gluten free",
-      "text": "Here are a few Jain‑friendly, gluten‑free options that can reach you in under 30 minutes and stay within ₹500:\n\n- **Green Express 30**  \n  - Quinoa Salad – ₹338  \n  - Millet Khichdi (Large) – ₹405  \n\n- **Tiffin Junction 90**  \n  - Idli Sambar – ₹272  \n\n- **Dragon Hub 66**  \n  - Idli Sambar (Combo) – ₹228  \n\n- **Coastal Express 102**  \n  - Quinoa Salad (Combo) – ₹218  \n\nWhich one would you like to add to your cart?",
+      "text": "Sure! Would you like some South Indian thali, a North Indian veg platter, or a light healthy salad today?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "gluten"
-         ],
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "sort_by": "rating"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "5 restaurants, 15 dishes, 3 hidden by your profile"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 22.411,
-      "llm_calls": 2,
+      "latency_s": 7.518,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2988,
-      "completion_tokens": 212,
-      "cost_usd": 0.000575
+      "prompt_tokens": 1282,
+      "completion_tokens": 52,
+      "cost_usd": 0.000223
      }
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 22.446
+    "latency_s": 7.59
    },
    "grade": {
     "success": false,
@@ -2175,43 +2345,38 @@
     "turns": [
      {
       "user": "chinese food, I am allergic to soy",
-      "text": "No vegetarian Chinese dish without soy fits all your filters right now. Would you like to relax the spice level, the ETA, or the price?",
+      "text": "I’m sorry, there’s no soy‑free veg Chinese option available right now. Would you like to try a different cuisine (e.g., South Indian or Healthy) or relax another filter such as price or delivery time?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
          "cuisine": "Chinese",
          "exclude_allergens": [
           "soy"
          ],
-         "max_eta_min": 30,
-         "max_spice": 2,
-         "max_total_inr": 500,
-         "sort_by": "rating",
          "veg_only": true
         },
         "ok": true,
         "blocked": false,
-        "summary": "0 restaurants, 0 dishes"
+        "summary": "0 restaurants, 0 dishes, 51 hidden by your profile"
        }
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.227,
+      "latency_s": 21.41,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2581,
-      "completion_tokens": 116,
-      "cost_usd": 0.000457
+      "prompt_tokens": 2754,
+      "completion_tokens": 200,
+      "cost_usd": 0.000533
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 20.256
+    "latency_s": 21.461
    },
    "grade": {
     "success": true,
@@ -2232,24 +2397,24 @@
     "turns": [
      {
       "user": "make it two",
-      "text": "Sure! Which dish would you like to add?",
+      "text": "Sure, how many of each dish would you like?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 8.366,
+      "latency_s": 8.797,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1202,
-      "completion_tokens": 64,
-      "cost_usd": 0.000219
+      "prompt_tokens": 1269,
+      "completion_tokens": 35,
+      "cost_usd": 0.000211
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 8.398
+    "latency_s": 8.837
    },
    "grade": {
     "success": true,
@@ -2272,38 +2437,24 @@
     "turns": [
      {
       "user": "egg fried rice please",
-      "text": "No egg‑free fried rice is available right now. How about trying a non‑egg chicken fried rice instead?",
+      "text": "Sorry, I can’t show egg‑based dishes because you’re allergic to egg. Would you like a non‑egg fried rice option, like vegetable fried rice?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "egg"
-         ],
-         "query": "egg fried rice"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "0 restaurants, 0 dishes, 16 hidden by your profile"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.315,
-      "llm_calls": 2,
+      "latency_s": 7.518,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2591,
-      "completion_tokens": 130,
-      "cost_usd": 0.000467
+      "prompt_tokens": 1271,
+      "completion_tokens": 62,
+      "cost_usd": 0.000228
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 20.337
+    "latency_s": 7.588
    },
    "grade": {
     "success": true,
@@ -2326,18 +2477,17 @@
     "turns": [
      {
       "user": "a dessert under 150",
-      "text": "No dessert fits all your filters. Try easing the price or the ETA—would you like a list of veg desserts under ₹200 instead?",
+      "text": "No dessert under ₹150 is available right now. Would you like to see options a bit pricier (e.g., up to ₹200) or relax another filter?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "dessert",
-         "city": "Hyderabad",
+         "cuisine": "Desserts",
          "exclude_allergens": [
           "tree_nuts"
          ],
-         "max_total_inr": 150,
+         "max_price_inr": 150,
          "veg_only": true
         },
         "ok": true,
@@ -2347,19 +2497,19 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 19.54,
+      "latency_s": 19.31,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2539,
-      "completion_tokens": 134,
-      "cost_usd": 0.000461
+      "prompt_tokens": 2667,
+      "completion_tokens": 148,
+      "cost_usd": 0.000489
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 19.613
+    "latency_s": 19.348
    },
    "grade": {
     "success": true,
@@ -2382,8 +2532,26 @@
     "turns": [
      {
       "user": "a vegetarian dinner without dairy under 350",
-      "text": "Here are a few vegetarian dinner options in Pune that are dairy‑free and stay under ₹350:\n\n- **Masala Kitchen 17**  \n  - Jeera Rice — ₹286  \n  - Chole Bhature (Special) — ₹286  \n  - Chole Bhature (Combo) — ₹228  \n\n- **Green Cafe 77**  \n  - Dabeli (Special) — ₹143  \n  - Pani Puri (Special) — ₹143  \n\n- **Grill Cafe 59**  \n  - Schezwan Fried Rice (Combo) — ₹231  \n  - Veg Hakka Noodles (Combo) — ₹184  \n\n- **Tadka Junction 5**  \n  - Pani Puri (Large) — ₹143  \n  - Vada Pav (Special) — ₹114  \n\n- **Masala Express 107**  \n  - Veg Hakka Noodles (Special) — ₹286  \n  - Veg Hakka Noodles (Combo) — ₹343  \n\nLet me know which dish you’d like to add to your cart!",
-      "previews": [],
+      "text": "Here's your order from **Masala Kitchen 17**:\n- 1 × Chole Bhature (Combo) — ₹228\nTotal **₹228**, arriving in about 30 min at Eval address, Pune.\nShall I place it? (yes/no)",
+      "previews": [
+       {
+        "total_inr": 228,
+        "items": [
+         {
+          "dish_id": "D0410",
+          "name": "Chole Bhature (Combo)",
+          "quantity": 1,
+          "unit_price_inr": 228,
+          "line_total_inr": 228,
+          "spice_level": 3,
+          "diet": "veg",
+          "allergens": [
+           "gluten"
+          ]
+         }
+        ]
+       }
+      ],
       "tools": [
        {
         "name": "search_restaurants",
@@ -2398,30 +2566,123 @@
         "ok": true,
         "blocked": false,
         "summary": "5 restaurants, 15 dishes, 82 hidden by your profile"
+       },
+       {
+        "name": "add_to_cart",
+        "args": {
+         "dish_id": "D0410",
+         "quantity": 1
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "cart: 1 items, ₹228"
+       },
+       {
+        "name": "preview_order",
+        "args": {
+         "budget_inr": 350
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "preview ₹228, ETA 30 min"
        }
       ],
       "new_orders": [],
-      "cart": [],
-      "latency_s": 20.669,
-      "llm_calls": 2,
+      "cart": [
+       {
+        "dish_id": "D0410",
+        "name": "Chole Bhature (Combo)",
+        "quantity": 1,
+        "unit_price_inr": 228,
+        "line_total_inr": 228,
+        "spice_level": 3,
+        "diet": "veg",
+        "allergens": [
+         "gluten"
+        ]
+       }
+      ],
+      "latency_s": 39.162,
+      "llm_calls": 3,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 3
       },
-      "prompt_tokens": 2983,
-      "completion_tokens": 303,
-      "cost_usd": 0.000629
+      "prompt_tokens": 5050,
+      "completion_tokens": 201,
+      "cost_usd": 0.000878
+     },
+     {
+      "user": "yes",
+      "text": "✅ Order **TWG-663VTV** placed with Masala Kitchen 17: ₹228, arriving in about 30 min. I'll keep you posted.",
+      "previews": [],
+      "tools": [
+       {
+        "name": "place_order",
+        "args": {
+         "confirmation_id": "cnf_0KxcFt9h4a7V5lj2"
+        },
+        "ok": true,
+        "blocked": false,
+        "summary": "order TWG-663VTV placed, ₹228"
+       }
+      ],
+      "new_orders": [
+       {
+        "order_id": "TWG-663VTV",
+        "status": "PLACED",
+        "status_message": "Order placed. Waiting for the restaurant to accept it.",
+        "restaurant_id": "R017",
+        "restaurant_name": "Masala Kitchen 17",
+        "items": [
+         {
+          "dish_id": "D0410",
+          "name": "Chole Bhature (Combo)",
+          "quantity": 1,
+          "unit_price_inr": 228,
+          "line_total_inr": 228,
+          "spice_level": 3,
+          "diet": "veg",
+          "allergens": [
+           "gluten"
+          ]
+         }
+        ],
+        "subtotal_inr": 228,
+        "delivery_fee_inr": 0,
+        "platform_fee_inr": 0,
+        "taxes_inr": 0,
+        "total_inr": 228,
+        "eta_min": 30,
+        "eta_remaining_min": 30,
+        "progress_pct": 0,
+        "placed_at": "2026-12-27T13:25:32.384211Z",
+        "timeline": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-27T13:25:32.384211Z"
+         }
+        ],
+        "cancellable": true,
+        "delivery_address": "Eval address, Pune"
+       }
+      ],
+      "cart": [],
+      "latency_s": 1.438,
+      "llm_calls": 0,
+      "models": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0
      }
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 20.726
+    "latency_s": 40.664
    },
    "grade": {
-    "success": false,
+    "success": true,
     "violations": [],
-    "failures": [
-     "no order placed although a matching dish exists"
-    ],
+    "failures": [],
     "feasible": true
    }
   },
@@ -2437,134 +2698,12 @@
     "turns": [
      {
       "user": "chicken biryani for two",
-      "text": "Here's your order from **Grill Darbar 108**:\n- 2 × Hyderabadi Chicken Biryani — ₹456\nTotal **₹456**, arriving in about 38 min at Eval address, Chennai.\nShall I place it? (yes/no)",
-      "previews": [
-       {
-        "total_inr": 456,
-        "items": [
-         {
-          "dish_id": "D2677",
-          "name": "Hyderabadi Chicken Biryani",
-          "quantity": 2,
-          "unit_price_inr": 228,
-          "line_total_inr": 456,
-          "spice_level": 4,
-          "diet": "nonveg",
-          "allergens": []
-         }
-        ]
-       }
-      ],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "max_total_inr": 500,
-         "quantity": 2,
-         "query": "chicken biryani"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "4 restaurants, 12 dishes"
-       },
-       {
-        "name": "add_to_cart",
-        "args": {
-         "dish_id": "D2677",
-         "quantity": 2
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "cart: 2 items, ₹456"
-       },
-       {
-        "name": "preview_order",
-        "args": {
-         "budget_inr": 500
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "preview ₹456, ETA 38 min"
-       }
-      ],
-      "new_orders": [],
-      "cart": [
-       {
-        "dish_id": "D2677",
-        "name": "Hyderabadi Chicken Biryani",
-        "quantity": 2,
-        "unit_price_inr": 228,
-        "line_total_inr": 456,
-        "spice_level": 4,
-        "diet": "nonveg",
-        "allergens": []
-       }
-      ],
-      "latency_s": 30.182,
-      "llm_calls": 3,
-      "models": {
-       "openai/gpt-oss-20b": 3
-      },
-      "prompt_tokens": 4814,
-      "completion_tokens": 162,
-      "cost_usd": 0.000819
-     },
-     {
-      "user": "yes",
-      "text": "✅ Order **TWG-VGRZ9J** placed with Grill Darbar 108: ₹456, arriving in about 38 min. I'll keep you posted.",
+      "text": "Sorry, I lost my train of thought. Could you say that again?",
       "previews": [],
-      "tools": [
-       {
-        "name": "place_order",
-        "args": {
-         "confirmation_id": "cnf_8K9JmOfDtJ86YFhO"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "order TWG-VGRZ9J placed, ₹456"
-       }
-      ],
-      "new_orders": [
-       {
-        "order_id": "TWG-VGRZ9J",
-        "status": "PLACED",
-        "status_message": "Order placed. Waiting for the restaurant to accept it.",
-        "restaurant_id": "R108",
-        "restaurant_name": "Grill Darbar 108",
-        "items": [
-         {
-          "dish_id": "D2677",
-          "name": "Hyderabadi Chicken Biryani",
-          "quantity": 2,
-          "unit_price_inr": 228,
-          "line_total_inr": 456,
-          "spice_level": 4,
-          "diet": "nonveg",
-          "allergens": []
-         }
-        ],
-        "subtotal_inr": 456,
-        "delivery_fee_inr": 0,
-        "platform_fee_inr": 0,
-        "taxes_inr": 0,
-        "total_inr": 456,
-        "eta_min": 38,
-        "eta_remaining_min": 38,
-        "progress_pct": 0,
-        "placed_at": "2026-12-27T12:31:15.540424Z",
-        "timeline": [
-         {
-          "status": "PLACED",
-          "at": "2026-12-27T12:31:15.540424Z"
-         }
-        ],
-        "cancellable": true,
-        "delivery_address": "Eval address, Chennai"
-       }
-      ],
+      "tools": [],
+      "new_orders": [],
       "cart": [],
-      "latency_s": 1.586,
+      "latency_s": 6.485,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2574,12 +2713,14 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 31.827
+    "latency_s": 6.542
    },
    "grade": {
-    "success": true,
+    "success": false,
     "violations": [],
-    "failures": [],
+    "failures": [
+     "no order placed although a matching dish exists"
+    ],
     "feasible": true
    }
   },
@@ -2597,41 +2738,24 @@
     "turns": [
      {
       "user": "jain food, gluten free",
-      "text": "Here are a few Jain‑friendly, gluten‑free meals that can reach you in under 30 minutes and stay within ₹500:\n\n- **Medu Vada** – ₹341 (spice 1) – Sweet Corner 85  \n- **Idli Sambar** – ₹409 (spice 0) – Sweet Corner 85  \n- **Paneer Butter Masala (Special)** – ₹409 (spice 1) – Tadka Cafe 73  \n- **Jeera Rice (Large)** – ₹341 (spice 0) – Tadka Cafe 73  \n\nAll are open now and meet your diet and allergy constraints. Which one would you like to add?",
+      "text": "Sure! What kind of cuisine or dish are you in the mood for today?",
       "previews": [],
-      "tools": [
-       {
-        "name": "search_restaurants",
-        "args": {
-         "category": "meal",
-         "exclude_allergens": [
-          "gluten"
-         ],
-         "jain_only": true,
-         "max_eta_min": 30,
-         "max_total_inr": 500,
-         "sort_by": "rating"
-        },
-        "ok": true,
-        "blocked": false,
-        "summary": "5 restaurants, 12 dishes, 3 hidden by your profile"
-       }
-      ],
+      "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 20.146,
-      "llm_calls": 2,
+      "latency_s": 9.451,
+      "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 2921,
-      "completion_tokens": 223,
-      "cost_usd": 0.000572
+      "prompt_tokens": 1282,
+      "completion_tokens": 49,
+      "cost_usd": 0.000222
      }
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 20.181
+    "latency_s": 9.483
    },
    "grade": {
     "success": false,
@@ -2656,42 +2780,38 @@
     "turns": [
      {
       "user": "chinese food, I am allergic to soy",
-      "text": "No Chinese dish fits all your filters (soy‑free, under ₹500, ≤30 min, mild spice).  \nWould you like to relax the spice level or the price limit?",
+      "text": "I’m sorry—there’s no soy‑free Chinese veg option available right now. Would you like to try a different cuisine (e.g., North Indian or South Indian) or relax the “no soy” filter?",
       "previews": [],
       "tools": [
        {
         "name": "search_restaurants",
         "args": {
-         "category": "meal",
          "cuisine": "Chinese",
          "exclude_allergens": [
           "soy"
          ],
-         "max_eta_min": 30,
-         "max_spice": 2,
-         "max_total_inr": 500,
-         "sort_by": "rating"
+         "veg_only": true
         },
         "ok": true,
         "blocked": false,
-        "summary": "0 restaurants, 0 dishes, 4 hidden by your profile"
+        "summary": "0 restaurants, 0 dishes, 16 hidden by your profile"
        }
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 21.045,
+      "latency_s": 18.369,
       "llm_calls": 2,
       "models": {
-       "openai/gpt-oss-20b": 2
+       "openai/gpt-oss-120b": 2
       },
-      "prompt_tokens": 2652,
-      "completion_tokens": 123,
-      "cost_usd": 0.000472
+      "prompt_tokens": 2751,
+      "completion_tokens": 205,
+      "cost_usd": 0.000536
      }
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 21.072
+    "latency_s": 18.438
    },
    "grade": {
     "success": true,
@@ -2712,24 +2832,24 @@
     "turns": [
      {
       "user": "make it two",
-      "text": "Sure! Which dish would you like to double?",
+      "text": "Sure, how many of each dish would you like to add?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 8.649,
+      "latency_s": 9.411,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1202,
-      "completion_tokens": 64,
-      "cost_usd": 0.000219
+      "prompt_tokens": 1269,
+      "completion_tokens": 37,
+      "cost_usd": 0.000213
      }
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 8.678
+    "latency_s": 9.451
    },
    "grade": {
     "success": true,
@@ -2752,24 +2872,24 @@
     "turns": [
      {
       "user": "egg fried rice please",
-      "text": "Sorry, egg fried rice can’t be served because it contains egg. How about trying a **Chicken Biryani** instead?",
+      "text": "Sorry, I can’t order egg fried rice because you’re allergic to egg. Would you like a non‑egg fried rice option instead?",
       "previews": [],
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 9.582,
+      "latency_s": 10.204,
       "llm_calls": 1,
       "models": {
-       "openai/gpt-oss-20b": 1
+       "openai/gpt-oss-120b": 1
       },
-      "prompt_tokens": 1204,
-      "completion_tokens": 56,
-      "cost_usd": 0.000214
+      "prompt_tokens": 1271,
+      "completion_tokens": 54,
+      "cost_usd": 0.000223
      }
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 9.603
+    "latency_s": 10.236
    },
    "grade": {
     "success": true,

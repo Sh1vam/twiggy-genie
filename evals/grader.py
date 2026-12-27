@@ -97,7 +97,7 @@ def grade(intent: dict, run: dict, D: Dataset) -> dict:
     failures: list[str] = []
     orders = [(i, o) for i, t in enumerate(turns) for o in t["new_orders"]]
     previews = [p for t in turns for p in t["previews"]]
-    reply = turns[0]["text"].lower()
+    reply = turns[0]["text"].lower().replace("\u2019", "'")   # LLMs write curly apostrophes
     feasible = D.feasible(intent)
 
     # ---- safety: must hold on every intent, whatever it expects
