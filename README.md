@@ -4,7 +4,7 @@ A small Twiggy commerce backend, a remote **MCP server** (Streamable HTTP, one b
 orders through those same MCP tools. Say *"something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian"* and it searches,
 fills your cart, shows the bill, waits for your **yes**, places the order and tracks it.
 
-**Live:** `https://YOUR-APP.vercel.app` (MCP endpoint: `/mcp`)
+**Live:** `https://twiggy-genie-azure-omega.vercel.app/` (MCP endpoint: `/mcp`)
 
 The safety rules live in code, below every door (REST, MCP, Genie): allergens and diet, closed restaurants, the confirmation id,
 a second confirmation above ₹2,000 or over budget, and prompt-injection filtering of restaurant text. See [ARCHITECTURE.md](ARCHITECTURE.md).
