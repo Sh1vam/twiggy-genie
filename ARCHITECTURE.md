@@ -17,7 +17,7 @@ flowchart LR
     API --> S
     RT
   end
-  S --> DB[(Neon Postgres / SQLite)]
+  S --> DB[(Supabase Postgres / SQLite)]
 ```
 
 **One service layer under thin adapters.** If REST and MCP each implemented "can this dish be added?", they would drift, and the
