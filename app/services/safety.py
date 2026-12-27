@@ -28,7 +28,7 @@ _SYN = {
     "mustard": "mustard", "sarson": "mustard",
 }
 # Generic words a person might say that cover several canonical tags. We expand them conservatively.
-_GROUPS = {"nut": {"peanuts", "tree_nuts"}, "nuts": {"peanuts", "tree_nuts"}, "seafood": {"fish", "shellfish"}}
+_GROUPS = {"nut": {"peanuts", "tree_nuts"}, "nuts": {"peanuts", "tree_nuts"}, "seafood": {"fish", "shellfish"}, "sea food": {"fish", "shellfish"}}
 
 
 def _key(s: str) -> str:

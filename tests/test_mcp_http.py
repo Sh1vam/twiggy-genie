@@ -139,7 +139,7 @@ def test_legacy_protocol_version_works_with_plain_json_rpc(srv):
     h = {"Authorization": f"Bearer {tok}", "Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
     init = httpx.post(srv.base + "/mcp", headers=h, json={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
         "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "raw", "version": "0"}}})
-    assert init.status_code == 200 and init.json()["result"]["serverInfo"]["name"] == "twiggy"
+    assert init.status_code == 200 and init.json()["result"]["serverInfo"]["name"] == "twiggy-genie"
     assert "never call place_order" in init.json()["result"]["instructions"].lower()
     r = httpx.post(srv.base + "/mcp", headers=h, json={"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_profile", "arguments": {}}})
     assert r.json()["result"]["structuredContent"]["diet"] == "veg"

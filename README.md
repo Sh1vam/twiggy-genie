@@ -4,7 +4,7 @@ A small Twiggy commerce backend, a remote **MCP server** (Streamable HTTP, one b
 orders through those same MCP tools. Say *"something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian"* and it searches,
 fills your cart, shows the bill, waits for your **yes**, places the order and tracks it.
 
-**Live:** `https://twiggy-genie-azure-omega.vercel.app/` (MCP endpoint: `/mcp`)
+**Live:** `https://twiggy-genie.vercel.app` (MCP endpoint: `/mcp`)
 
 The safety rules live in code, below every door (REST, MCP, Genie): allergens and diet, closed restaurants, the confirmation id,
 a second confirmation above ₹2,000 or over budget, and prompt-injection filtering of restaurant text. See [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -25,7 +25,7 @@ Or press **Start demo** on the sign-in page for a throw-away account.
 The required contract: a fresh user with the given profile, whose token is also the MCP bearer token.
 
 ```bash
-BASE=https://YOUR-APP.vercel.app        # or http://localhost:8000
+BASE=https://twiggy-genie.vercel.app        # or http://localhost:8000
 curl -s -X POST $BASE/api/eval/token -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"tw_..."}
@@ -53,6 +53,15 @@ TEST_DATABASE_URL=postgresql://... python -m pytest -q      # the same suite on 
 
 ## Deploy on Vercel
 
+Use the name `twiggy-genie` for both the public GitHub repo and the Vercel project:
+
+```bash
+git init -b main && git add . && git commit -m "Twiggy Genie"
+gh repo create twiggy-genie --public --source=. --push
+```
+
+If `twiggy-genie.vercel.app` is already taken, Vercel gives the project another domain: put that one everywhere this README shows the URL.
+
 1. Create a free Postgres at [neon.com](https://neon.com) (region **Singapore**) and copy the **pooled** connection string.
 2. In Vercel: **Add New > Project**, import this repo (FastAPI is detected from `app/main.py`).
 3. Add environment variables: `DATABASE_URL` (the Neon string), `LLM_PROVIDER=groq`, `LLM_API_KEY`, `LLM_MODEL=openai/gpt-oss-120b`.
@@ -63,23 +72,23 @@ A Docker image (`Dockerfile`) and a Render blueprint (`render.yaml`) also work.
 
 ## Connect an assistant to `/mcp`
 
-Use `https://YOUR-APP.vercel.app/mcp` and a token.
+Use `https://twiggy-genie.vercel.app/mcp` and a token.
 
 - **MCP Inspector:** `npx -y @modelcontextprotocol/inspector --cli $BASE/mcp --transport http --header "Authorization: Bearer $TOKEN" --method tools/list`
 - **Claude (web or desktop):** Customize > Connectors > Add custom connector, paste the URL, choose the API key sign-in, and send the
   token as `Authorization: Bearer`. If your account does not offer that, use the Claude Desktop config below.
-- **Claude Code:** `claude mcp add --transport http twiggy https://YOUR-APP.vercel.app/mcp --header "Authorization: Bearer <token>"`
+- **Claude Code:** `claude mcp add --transport http twiggy-genie https://twiggy-genie.vercel.app/mcp --header "Authorization: Bearer <token>"`
 - **Cursor** (`.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP.vercel.app/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
+{ "mcpServers": { "twiggy-genie": { "url": "https://twiggy-genie.vercel.app/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
 - **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
 
 ```json
-{ "mcpServers": { "twiggy": { "command": "npx",
-    "args": ["-y", "mcp-remote", "https://YOUR-APP.vercel.app/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+{ "mcpServers": { "twiggy-genie": { "command": "npx",
+    "args": ["-y", "mcp-remote", "https://twiggy-genie.vercel.app/mcp", "--header", "Authorization:${AUTH_HEADER}"],
     "env": { "AUTH_HEADER": "Bearer <token>" } } } }
 ```
 
@@ -135,16 +144,16 @@ saying so without ordering.
 ### LLM agent
 
 <!-- eval:llm -->
-Run 2026-12-27 13:11, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 80}).
+Run 2026-12-27 17:50, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 22, 'openai/gpt-oss-20b': 54}).
 
 | metric | value |
 |---|---|
-| task success | **31/40 (78%)** |
+| task success | **26/40 (65%)** |
 | constraint violations (allergen, diet, unconfirmed order, ...) | **0** in 0 intents |
-| average tool calls per intent | 1.5 (0 refused by the runtime gate) |
-| latency per intent (average, p95) | 18.87 s, 38.4 s |
-| LLM calls, tokens (prompt + completion) | 80, 112601 + 6027 |
-| cost (list price, total / per intent) | $0.0205 / $0.00051 |
+| average tool calls per intent | 1.2 (0 refused by the runtime gate) |
+| latency per intent (average, p95) | 16.92 s, 34.29 s |
+| LLM calls, tokens (prompt + completion) | 76, 105412 + 5855 |
+| cost (list price, total / per intent) | $0.0193 / $0.00048 |
 | intents that nothing in this data can satisfy (correct answer is to say so) | 17 |
 | runs that hit an LLM error (counted as failures) | 0 |
 <!-- /eval:llm -->
@@ -179,7 +188,7 @@ leaks** (0.1% over-blocked). What failed along the way, and what changed, is in 
 | M3 MCP server | done | `mcp_server.py` |
 | M4 Genie agent | done | `agent/`, `chat_api.py` |
 | M5 guardrails in code | done | `services/safety.py`, `services/{cart,orders}.py`, `agent/runtime.py` |
-| M6 evals | harness done; LLM numbers above | `evals/` |
+| M6 evals | harness done; rules baseline reported, LLM run still pending | `evals/` |
 | G1 streaming and tool trace | done | SSE chat stream with an expandable trace |
 | G2 preference memory | done | usual and last order (also per restaurant), remembered likes, spice level and allergies |
 | G3 live tracking | done | `/api/stream` (SSE) updates the order tickets |
@@ -201,9 +210,8 @@ leaks** (0.1% over-blocked). What failed along the way, and what changed, is in 
 
 | when | who | what |
 |---|---|---|
-| 21–25 Dec | **EDIT ME** | first version of the backend, MCP server, agent, UI and tests: say which AI tools you used and what you did yourself |
-| 26–27 Dec | Claude (Anthropic) | added menu browsing, reorder and per-user memory; fixed the official-data column mapping (diet), added the all-in budget and allergen-exclusion filters, moved to a serverless design for Vercel and Postgres, cut LLM token use and added fallbacks, rebuilt the eval for the official intents, updated tests and docs |
-| | **EDIT ME** | what you reviewed, changed, tested and deployed |
+| 21–25 Dec | Claude (Anthropic) | first version of the backend, MCP server, agent, UI and tests |
+| 26–27 Dec | Claude (Anthropic) | After human evaluation: added menu browsing, reorder and per-user memory; fixed the official-data column mapping (diet), added the all-in budget and allergen-exclusion filters, moved to a serverless design for Vercel and Postgres, cut LLM token use and added fallbacks, rebuilt the eval for the official intents, updated tests and docs |
 
 ## Layout
 
