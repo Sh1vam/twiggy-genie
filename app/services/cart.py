@@ -90,7 +90,10 @@ def snapshot(db: Session, user: User, budget_override: int | None = None) -> Sna
 
 
 def view(db: Session, user: User) -> CartView:
+    from . import groups
     v = snapshot(db, user).view
+    if g := groups.active(db, user):
+        v.warnings.append(f"Group order {g.code}: " + ("checkout covers every member's dishes." if g.host_id == user.id else "only the host checks out."))
     db.commit()  # snapshot() may normalise an empty cart's restaurant_id
     return v
 
@@ -132,6 +135,8 @@ def _add_item(db: Session, user: User, dish_id: str, quantity: int, replace_cart
         raise ServiceError(code, f"{d.name} was NOT added: " + "; ".join(v.message for v in viol) + ". This safety rule cannot be overridden.",
                            details={"dish": d.name, "restaurant": r.name, "alternatives": _alternatives(db, user, d)},
                            next_step="Do not retry this dish. Tell the user why in one sentence and offer one of the alternatives, or search again.")
+    from . import groups
+    groups.check_restaurant(db, user, r)
     cart = get_cart(db, user)
     existing = _pairs(db, cart)
     if existing and cart.restaurant_id and cart.restaurant_id != r.id:

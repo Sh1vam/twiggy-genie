@@ -13,11 +13,12 @@ flowchart LR
   RT -->|MCP, dispatched in-process| MCP[/mcp: 11 typed tools/]
   UI -->|REST + live SSE| API[/api/]
   subgraph F[one FastAPI app: a Vercel function]
-    MCP --> S[Service layer: catalog, cart, orders, safety]
+    MCP --> S[Service layer: catalog, cart, orders, groups, safety, reset]
     API --> S
     RT
   end
   S --> DB[(Supabase Postgres / SQLite)]
+  S -->|reset code| MAIL[SMTP server]
 ```
 
 **One service layer under thin adapters.** If REST and MCP each implemented "can this dish be added?", they would drift, and the
@@ -46,10 +47,16 @@ erDiagram
   orders ||--o{ order_events : timeline
   users ||--o{ conversations : has
   conversations ||--o{ chat_messages : holds
+  users ||--o{ group_orders : hosts
+  group_orders ||--o{ group_members : has
+  users ||--o| group_members : "is in"
+  users ||--o| password_resets : "pending code (hash)"
 ```
 
 `orders` keeps a snapshot of items and prices, so later catalogue changes don't rewrite history. Every user-owned query filters by
 `user_id`; someone else's order or confirmation id gets the same answer as a nonexistent one.
+The one deliberate exception is a group order: members see each other's display names, dishes and subtotals, and the status of
+the order the host placed. They do not see an address.
 
 ## Guardrails, layer by layer
 
@@ -79,6 +86,30 @@ A prompt saying "always confirm first" is a request. An id is a **capability** t
 It does **not** prove that a human said yes: a third-party assistant can preview and place in one go. Genie closes that gap in code:
 it places only if the user's own message, right after the preview, is a plain yes ("yes but make it two" is not), or they pressed
 the button on the latest preview card. No model call is involved in that step.
+
+## Group orders
+
+A 6-character code links users, and **each member keeps their own cart**. Nothing is merged until checkout, which gives:
+
+- every add is checked against that member's own diet and allergies, whether it comes from the web app, Genie or MCP, with no
+  new tools;
+- preview and place re-check each member, including allergies saved from their chat, and build one bill delivered to the host;
+- only the host can preview or place (members get `GROUP_MEMBER`), and the preview names whose dish each line is;
+- the confirmation id covers the combined cart, so a member changing their dishes after the preview voids it;
+- one restaurant (picked by the first dish), one city, at most 10 people, and a 6-hour life, so a forgotten group cannot block
+  personal orders.
+
+The budget check uses the members' budgets added together, not the host's alone, although the order is placed under the host's
+account. The ₹2,000 second confirmation still applies. Other members' dishes and their cost are left out of the host's habits
+and usual order. In a group, Genie's prompt says the cart is only the user's share and not to clear it; the rules planner
+enforces that in code.
+
+## Forgot password
+
+A one-time 8-character code is emailed to the account over SMTP. Only its hash is stored. It lasts 15 minutes, allows 5 tries
+(counted with a conditional `UPDATE`, so parallel guesses cannot exceed them) and can be requested once a minute. The request
+gets the same answer whether or not the account exists. A successful reset revokes every token, assistant tokens included. The
+public demo logins are excluded. Without SMTP, a local run logs the code and Vercel answers 503.
 
 ## How the agent decides to ask or act
 
@@ -135,5 +166,9 @@ their first, harmless sentence (tested). Pattern filters can be evaded by new ph
 - **Per-instance rate limits and turn lock.** A shared store would make them global.
 - **Search filters the catalogue in Python.** Fine for 3,000 dishes; a real catalogue needs a search index.
 - **Menu prices as totals.** The dataset has no fees; `FEES_ENABLED=1` shows the realistic bill.
+- **Groups are created and joined in the web app or REST only.** There is no MCP tool for that yet.
+- **The host cannot remove a member or their dishes.** If one member's cart blocks checkout, they must fix it, or the host ends
+  the group.
+- **One-off exclusions in chat** ("no peanuts today") apply while that member adds, not at the host's checkout.
 - **Next:** OAuth for one-click connectors, MCP elicitation so third-party clients must ask the human, and paraphrased intents so
   the agent is tested on language it was not tuned against.

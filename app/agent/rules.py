@@ -297,7 +297,7 @@ class RulesPlanner:
 
         if re.search(r"\b(preview|checkout|check out|place (?:my|the) order|ready to order)\b", low):
             vc = yield CallTool("view_cart", {})
-            if vc.ok and vc.data["items"]:
+            if vc.ok and (vc.data["items"] or ctx.state.get("in_group")):
                 yield Delegate(self._preview(ctx, sc))
             else:
                 yield self._say(ctx, "Your cart is empty. What would you like to order?")
@@ -446,7 +446,7 @@ class RulesPlanner:
         """A new order replaces what an earlier, declined one left in the cart, unless they say "too" / "also"."""
         if re.search(r"\b(too|also|as well)\b|^\s*and\b", ctx.user_text.lower()):
             return
-        if ctx.state.get("cart_items"):          # the runtime reads the cart at the start of every turn
+        if ctx.state.get("cart_items") and not ctx.state.get("in_group"):          # the runtime reads the cart at the start of every turn
             yield CallTool("clear_cart", {})
 
     async def _preview(self, ctx, sc):

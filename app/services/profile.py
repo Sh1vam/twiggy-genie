@@ -21,7 +21,7 @@ def _summary(db: Session, mine: list[Order], times_ordered: int) -> Usual:
     qty, times = Counter(), Counter()
     names: dict[str, str] = {}
     for o in mine:
-        for it in o.items:
+        for it in (i for i in o.items if not i.get("member")):   # other group members' dishes aren't this user's taste
             qty[it["dish_id"]] += it["quantity"]
             times[it["dish_id"]] += 1
             names[it["dish_id"]] = it["name"]

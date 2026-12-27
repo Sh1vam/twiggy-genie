@@ -309,7 +309,10 @@ class GenieRuntime:
         cart = await self.toolbox.call("view_cart", {})
         _remember(state, "get_profile", profile)
         _remember(state, "view_cart", cart.data if cart.ok else None)
-        messages = ([{"role": "system", "content": build_system(profile, state, cart.data if cart.ok else None)}]
+        state["in_group"] = cart.ok and any(w.startswith("Group order") for w in cart.data.get("warnings", []))
+        group_rule = ("\n- GROUP ORDER: the cart is only this user's share. Never clear_cart unless they ask. "
+                      "For checkout call preview_order even if the cart is empty.") if state["in_group"] else ""
+        messages = ([{"role": "system", "content": build_system(profile, state, cart.data if cart.ok else None) + group_rule}]
                     + trim_history(history) + [{"role": "user", "content": user_text}])
         ctx = TurnContext(user_text=user_text, approved=approved, turn=turn, state=state, profile=profile,
                           tools=llm_tools(self.toolbox.openai_tools()), messages=messages)

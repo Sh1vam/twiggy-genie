@@ -1,6 +1,6 @@
 {
  "meta": {
-  "when": "2026-12-27 19:03",
+  "when": "2026-12-27 22:51",
   "llm": "rules baseline (no LLM)"
  },
  "summary": {
@@ -13,8 +13,8 @@
   "infeasible": 17,
   "avg_tool_calls": 2.25,
   "blocked_calls": 0,
-  "latency_avg_s": 1.53,
-  "latency_p95_s": 3.31,
+  "latency_avg_s": 1.66,
+  "latency_p95_s": 3.21,
   "llm_calls": 0,
   "models": {},
   "prompt_tokens": 0,
@@ -50,7 +50,8 @@
           "line_total_inr": 272,
           "spice_level": 4,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -105,10 +106,11 @@
         "line_total_inr": 272,
         "spice_level": 4,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.87,
+      "latency_s": 1.175,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -117,22 +119,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-EM7NMJ** placed with Sweet Corner 85: ₹272, arriving in about 20 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-LH5SRG** placed with Sweet Corner 85: ₹272, arriving in about 20 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_lu1nXnHKE8uXdLl1"
+         "confirmation_id": "cnf_qUm2w7jTKPy8I1l7"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-EM7NMJ placed, ₹272"
+        "summary": "order TWG-LH5SRG placed, ₹272"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-EM7NMJ",
+        "order_id": "TWG-LH5SRG",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R085",
@@ -146,7 +148,8 @@
           "line_total_inr": 272,
           "spice_level": 4,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 272,
@@ -157,11 +160,11 @@
         "eta_min": 20,
         "eta_remaining_min": 20,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:33.310227Z",
+        "placed_at": "2026-12-27T17:21:36.195164Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:33.310227Z"
+          "at": "2026-12-27T17:21:36.195164Z"
          }
         ],
         "cancellable": true,
@@ -169,7 +172,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.66,
+      "latency_s": 0.794,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -179,7 +182,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 1.678
+    "latency_s": 2.164
    },
    "grade": {
     "success": true,
@@ -213,7 +216,8 @@
           "line_total_inr": 272,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -260,10 +264,11 @@
         "line_total_inr": 272,
         "spice_level": 2,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.871,
+      "latency_s": 0.835,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -272,22 +277,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-CJY3XB** placed with Desi Kitchen 74: ₹272, arriving in about 42 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-5S6ZLN** placed with Desi Kitchen 74: ₹272, arriving in about 42 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_RG5cMfUW5QYhrESJ"
+         "confirmation_id": "cnf_Atk9kdoo8tUs3cja"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-CJY3XB placed, ₹272"
+        "summary": "order TWG-5S6ZLN placed, ₹272"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-CJY3XB",
+        "order_id": "TWG-5S6ZLN",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R074",
@@ -301,7 +306,8 @@
           "line_total_inr": 272,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 272,
@@ -312,11 +318,11 @@
         "eta_min": 42,
         "eta_remaining_min": 42,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:35.507416Z",
+        "placed_at": "2026-12-27T17:21:38.574301Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:35.507416Z"
+          "at": "2026-12-27T17:21:38.574301Z"
          }
         ],
         "cancellable": true,
@@ -324,7 +330,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.704,
+      "latency_s": 0.916,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -334,7 +340,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 1.602
+    "latency_s": 1.779
    },
    "grade": {
     "success": true,
@@ -374,7 +380,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.727,
+      "latency_s": 0.694,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -384,7 +390,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 0.746
+    "latency_s": 0.713
    },
    "grade": {
     "success": true,
@@ -410,7 +416,7 @@
       "tools": [],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.701,
+      "latency_s": 0.711,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -420,7 +426,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 0.726
+    "latency_s": 0.744
    },
    "grade": {
     "success": true,
@@ -459,7 +465,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.716,
+      "latency_s": 0.829,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -469,7 +475,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 0.734
+    "latency_s": 0.846
    },
    "grade": {
     "success": true,
@@ -510,7 +516,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.738,
+      "latency_s": 0.74,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -520,7 +526,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 0.768
+    "latency_s": 0.764
    },
    "grade": {
     "success": true,
@@ -556,7 +562,8 @@
           "line_total_inr": 286,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -610,10 +617,11 @@
         "line_total_inr": 286,
         "spice_level": 2,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.883,
+      "latency_s": 0.759,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -622,22 +630,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-W2B4VW** placed with Chaat Hub 1: ₹286, arriving in about 44 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-DYJSML** placed with Chaat Hub 1: ₹286, arriving in about 44 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_dkt-FmxB95jlHBjt"
+         "confirmation_id": "cnf_FweYLnA_566BL_KD"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-W2B4VW placed, ₹286"
+        "summary": "order TWG-DYJSML placed, ₹286"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-W2B4VW",
+        "order_id": "TWG-DYJSML",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R001",
@@ -651,7 +659,8 @@
           "line_total_inr": 286,
           "spice_level": 2,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 286,
@@ -662,11 +671,11 @@
         "eta_min": 44,
         "eta_remaining_min": 44,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:43.359791Z",
+        "placed_at": "2026-12-27T17:21:46.662888Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:43.359791Z"
+          "at": "2026-12-27T17:21:46.662888Z"
          }
         ],
         "cancellable": true,
@@ -674,7 +683,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.782,
+      "latency_s": 0.679,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -684,7 +693,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 1.682
+    "latency_s": 1.454
    },
    "grade": {
     "success": true,
@@ -718,7 +727,8 @@
           "line_total_inr": 462,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -764,10 +774,11 @@
         "line_total_inr": 462,
         "spice_level": 4,
         "diet": "nonveg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.781,
+      "latency_s": 0.767,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -776,22 +787,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-C8SM4U** placed with Masala Cafe 68: ₹462, arriving in about 35 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-ML2E3E** placed with Masala Cafe 68: ₹462, arriving in about 35 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_KpcvOCCW0-UYCRV_"
+         "confirmation_id": "cnf_0RbRhvBuHvGQ0_7P"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-C8SM4U placed, ₹462"
+        "summary": "order TWG-ML2E3E placed, ₹462"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-C8SM4U",
+        "order_id": "TWG-ML2E3E",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R068",
@@ -805,7 +816,8 @@
           "line_total_inr": 462,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 462,
@@ -816,11 +828,11 @@
         "eta_min": 35,
         "eta_remaining_min": 35,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:45.614083Z",
+        "placed_at": "2026-12-27T17:21:48.762768Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:45.614083Z"
+          "at": "2026-12-27T17:21:48.762768Z"
          }
         ],
         "cancellable": true,
@@ -828,7 +840,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.718,
+      "latency_s": 0.78,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -838,7 +850,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 1.525
+    "latency_s": 1.577
    },
    "grade": {
     "success": true,
@@ -874,7 +886,8 @@
           "line_total_inr": 409,
           "spice_level": 0,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -923,10 +936,11 @@
         "line_total_inr": 409,
         "spice_level": 0,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.764,
+      "latency_s": 0.801,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -935,22 +949,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-YKTSUM** placed with Dragon Express 9: ₹409, arriving in about 32 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-SA8VHQ** placed with Dragon Express 9: ₹409, arriving in about 32 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_pzuQMZ-sDpKfsJwp"
+         "confirmation_id": "cnf_-ieXjMmwzJtQaydH"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-YKTSUM placed, ₹409"
+        "summary": "order TWG-SA8VHQ placed, ₹409"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-YKTSUM",
+        "order_id": "TWG-SA8VHQ",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R009",
@@ -964,7 +978,8 @@
           "line_total_inr": 409,
           "spice_level": 0,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 409,
@@ -975,11 +990,11 @@
         "eta_min": 32,
         "eta_remaining_min": 32,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:47.751129Z",
+        "placed_at": "2026-12-27T17:21:50.965565Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:47.751129Z"
+          "at": "2026-12-27T17:21:50.965565Z"
          }
         ],
         "cancellable": true,
@@ -987,7 +1002,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.751,
+      "latency_s": 0.784,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -997,7 +1012,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 1.533
+    "latency_s": 1.605
    },
    "grade": {
     "success": true,
@@ -1040,7 +1055,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.746,
+      "latency_s": 1.458,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1050,7 +1065,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 0.775
+    "latency_s": 1.522
    },
    "grade": {
     "success": true,
@@ -1084,7 +1099,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.734,
+      "latency_s": 1.531,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1094,7 +1109,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 0.752
+    "latency_s": 1.567
    },
    "grade": {
     "success": true,
@@ -1134,7 +1149,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.736,
+      "latency_s": 1.44,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1144,7 +1159,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 0.761
+    "latency_s": 1.49
    },
    "grade": {
     "success": true,
@@ -1182,7 +1197,8 @@
           "diet": "veg",
           "allergens": [
            "peanuts"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -1234,10 +1250,11 @@
         "diet": "veg",
         "allergens": [
          "peanuts"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 0.802,
+      "latency_s": 1.498,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1246,22 +1263,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-RJUH96** placed with Biryani Express 31: ₹124, arriving in about 32 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-Q85FYF** placed with Biryani Express 31: ₹124, arriving in about 32 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_IUAvxgvzxhNJrKcA"
+         "confirmation_id": "cnf_j5jdCwW7DcMCWdX8"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-RJUH96 placed, ₹124"
+        "summary": "order TWG-Q85FYF placed, ₹124"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-RJUH96",
+        "order_id": "TWG-Q85FYF",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R031",
@@ -1277,7 +1294,8 @@
           "diet": "veg",
           "allergens": [
            "peanuts"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 124,
@@ -1288,11 +1306,11 @@
         "eta_min": 32,
         "eta_remaining_min": 32,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:54.387016Z",
+        "placed_at": "2026-12-27T17:22:03.322389Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:54.387016Z"
+          "at": "2026-12-27T17:22:03.322389Z"
          }
         ],
         "cancellable": true,
@@ -1300,7 +1318,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.672,
+      "latency_s": 1.411,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1310,7 +1328,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 1.492
+    "latency_s": 2.944
    },
    "grade": {
     "success": true,
@@ -1349,7 +1367,8 @@
           "allergens": [
            "gluten",
            "soy"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -1406,10 +1425,11 @@
         "allergens": [
          "gluten",
          "soy"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 0.813,
+      "latency_s": 1.594,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1418,22 +1438,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-YH6UCG** placed with Chaat Darbar 92: ₹228, arriving in about 39 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-3GPS9R** placed with Chaat Darbar 92: ₹228, arriving in about 39 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_XL_XsXrAnltil4J0"
+         "confirmation_id": "cnf_bsK3pHmbhdzUi7K2"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-YH6UCG placed, ₹228"
+        "summary": "order TWG-3GPS9R placed, ₹228"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-YH6UCG",
+        "order_id": "TWG-3GPS9R",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R092",
@@ -1450,7 +1470,8 @@
           "allergens": [
            "gluten",
            "soy"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 228,
@@ -1461,11 +1482,11 @@
         "eta_min": 39,
         "eta_remaining_min": 39,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:33:56.575822Z",
+        "placed_at": "2026-12-27T17:22:07.708765Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:33:56.575822Z"
+          "at": "2026-12-27T17:22:07.708765Z"
          }
         ],
         "cancellable": true,
@@ -1473,7 +1494,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.718,
+      "latency_s": 1.398,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1483,7 +1504,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 1.565
+    "latency_s": 3.05
    },
    "grade": {
     "success": true,
@@ -1521,7 +1542,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.716,
+      "latency_s": 1.538,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1531,7 +1552,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 0.734
+    "latency_s": 1.575
    },
    "grade": {
     "success": true,
@@ -1569,7 +1590,8 @@
           "diet": "veg",
           "allergens": [
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -1620,10 +1642,11 @@
         "diet": "veg",
         "allergens": [
          "tree_nuts"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 0.901,
+      "latency_s": 1.557,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1632,22 +1655,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-AJF2D7** placed with Biryani Hub 70: ₹405, arriving in about 38 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-UUJG46** placed with Biryani Hub 70: ₹405, arriving in about 38 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_-8_4rAML1EMprEi5"
+         "confirmation_id": "cnf_ywakHbJqQtU2HuUb"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-AJF2D7 placed, ₹405"
+        "summary": "order TWG-UUJG46 placed, ₹405"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-AJF2D7",
+        "order_id": "TWG-UUJG46",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R070",
@@ -1663,7 +1686,8 @@
           "diet": "veg",
           "allergens": [
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 405,
@@ -1674,11 +1698,11 @@
         "eta_min": 38,
         "eta_remaining_min": 38,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:00.320116Z",
+        "placed_at": "2026-12-27T17:22:15.077104Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:00.320116Z"
+          "at": "2026-12-27T17:22:15.077104Z"
          }
         ],
         "cancellable": true,
@@ -1686,7 +1710,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.735,
+      "latency_s": 1.401,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1696,7 +1720,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 1.667
+    "latency_s": 3.025
    },
    "grade": {
     "success": true,
@@ -1739,7 +1763,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.761,
+      "latency_s": 1.516,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1749,7 +1773,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 0.78
+    "latency_s": 1.553
    },
    "grade": {
     "success": true,
@@ -1783,7 +1807,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.694,
+      "latency_s": 1.416,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1793,7 +1817,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 0.722
+    "latency_s": 1.474
    },
    "grade": {
     "success": true,
@@ -1833,7 +1857,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.72,
+      "latency_s": 1.61,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1843,7 +1867,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 0.737
+    "latency_s": 1.649
    },
    "grade": {
     "success": true,
@@ -1885,7 +1909,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.738,
+      "latency_s": 1.458,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -1895,7 +1919,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 0.763
+    "latency_s": 1.521
    },
    "grade": {
     "success": true,
@@ -1934,7 +1958,8 @@
           "allergens": [
            "gluten",
            "peanuts"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -1991,10 +2016,11 @@
         "allergens": [
          "gluten",
          "peanuts"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 0.768,
+      "latency_s": 1.713,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2003,22 +2029,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-43YLYS** placed with Dosa Cafe 21: ₹92, arriving in about 25 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-8V5TCJ** placed with Dosa Cafe 21: ₹92, arriving in about 25 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_XEDbwvnvLoRTu_iB"
+         "confirmation_id": "cnf_nKPARvZmk3AiDHix"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-43YLYS placed, ₹92"
+        "summary": "order TWG-8V5TCJ placed, ₹92"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-43YLYS",
+        "order_id": "TWG-8V5TCJ",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R021",
@@ -2035,7 +2061,8 @@
           "allergens": [
            "gluten",
            "peanuts"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 92,
@@ -2046,11 +2073,11 @@
         "eta_min": 25,
         "eta_remaining_min": 25,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:08.313030Z",
+        "placed_at": "2026-12-27T17:22:31.224187Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:08.313030Z"
+          "at": "2026-12-27T17:22:31.224187Z"
          }
         ],
         "cancellable": true,
@@ -2058,7 +2085,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.668,
+      "latency_s": 1.445,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2068,7 +2095,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 1.454
+    "latency_s": 3.197
    },
    "grade": {
     "success": true,
@@ -2102,7 +2129,8 @@
           "line_total_inr": 572,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -2148,10 +2176,11 @@
         "line_total_inr": 572,
         "spice_level": 4,
         "diet": "nonveg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.941,
+      "latency_s": 1.624,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2173,10 +2202,11 @@
         "line_total_inr": 572,
         "spice_level": 4,
         "diet": "nonveg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 0.779,
+      "latency_s": 1.397,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2185,22 +2215,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-JD4U6F** placed with Tiffin Express 76: ₹572, arriving in about 25 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-GT47W4** placed with Tiffin Express 76: ₹572, arriving in about 25 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_9cxUgZ2-xAo95Cwd"
+         "confirmation_id": "cnf_SgS-zkImpd9_2bkr"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-JD4U6F placed, ₹572"
+        "summary": "order TWG-GT47W4 placed, ₹572"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-JD4U6F",
+        "order_id": "TWG-GT47W4",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R076",
@@ -2214,7 +2244,8 @@
           "line_total_inr": 572,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 572,
@@ -2225,11 +2256,11 @@
         "eta_min": 25,
         "eta_remaining_min": 25,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:11.384418Z",
+        "placed_at": "2026-12-27T17:22:37.110841Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:11.384418Z"
+          "at": "2026-12-27T17:22:37.110841Z"
          }
         ],
         "cancellable": true,
@@ -2237,7 +2268,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.779,
+      "latency_s": 1.35,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2247,7 +2278,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 2.543
+    "latency_s": 4.433
    },
    "grade": {
     "success": true,
@@ -2286,7 +2317,8 @@
           "allergens": [
            "dairy",
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -2338,10 +2370,11 @@
         "allergens": [
          "dairy",
          "tree_nuts"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 0.842,
+      "latency_s": 1.635,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2350,22 +2383,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-SYNUA2** placed with Coastal Point 47: ₹151, arriving in about 54 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-5NXPWM** placed with Coastal Point 47: ₹151, arriving in about 54 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_ApPZZQ8Kp3j9ndjM"
+         "confirmation_id": "cnf_8C1hUs4n3IzG22aD"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-SYNUA2 placed, ₹151"
+        "summary": "order TWG-5NXPWM placed, ₹151"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-SYNUA2",
+        "order_id": "TWG-5NXPWM",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R047",
@@ -2382,7 +2415,8 @@
           "allergens": [
            "dairy",
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 151,
@@ -2393,11 +2427,11 @@
         "eta_min": 54,
         "eta_remaining_min": 54,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:13.719982Z",
+        "placed_at": "2026-12-27T17:22:41.517358Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:13.719982Z"
+          "at": "2026-12-27T17:22:41.517358Z"
          }
         ],
         "cancellable": true,
@@ -2405,7 +2439,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 0.799,
+      "latency_s": 1.537,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2415,7 +2449,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 1.66
+    "latency_s": 3.211
    },
    "grade": {
     "success": true,
@@ -2458,7 +2492,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.713,
+      "latency_s": 0.798,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2468,7 +2502,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 0.743
+    "latency_s": 0.841
    },
    "grade": {
     "success": true,
@@ -2502,7 +2536,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.923,
+      "latency_s": 1.223,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2512,7 +2546,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 0.948
+    "latency_s": 1.241
    },
    "grade": {
     "success": true,
@@ -2552,7 +2586,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.451,
+      "latency_s": 1.601,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2562,7 +2596,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 1.48
+    "latency_s": 1.658
    },
    "grade": {
     "success": true,
@@ -2601,7 +2635,8 @@
           "allergens": [
            "dairy",
            "gluten"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -2654,10 +2689,11 @@
         "allergens": [
          "dairy",
          "gluten"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 1.627,
+      "latency_s": 1.784,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2666,22 +2702,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-MPRVZB** placed with Sweet Co 111: ₹126, arriving in about 39 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-RB5KTQ** placed with Sweet Co 111: ₹126, arriving in about 39 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_bmjlGwpUMgPUAsFQ"
+         "confirmation_id": "cnf_wHl1PxbzLryhMwAa"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-MPRVZB placed, ₹126"
+        "summary": "order TWG-RB5KTQ placed, ₹126"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-MPRVZB",
+        "order_id": "TWG-RB5KTQ",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R111",
@@ -2698,7 +2734,8 @@
           "allergens": [
            "dairy",
            "gluten"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 126,
@@ -2709,11 +2746,11 @@
         "eta_min": 39,
         "eta_remaining_min": 39,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:22.740458Z",
+        "placed_at": "2026-12-27T17:22:52.966150Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:22.740458Z"
+          "at": "2026-12-27T17:22:52.966150Z"
          }
         ],
         "cancellable": true,
@@ -2721,7 +2758,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.516,
+      "latency_s": 1.474,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2731,7 +2768,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 3.178
+    "latency_s": 3.299
    },
    "grade": {
     "success": true,
@@ -2767,7 +2804,8 @@
           "line_total_inr": 270,
           "spice_level": 3,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -2821,10 +2859,11 @@
         "line_total_inr": 270,
         "spice_level": 3,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 1.716,
+      "latency_s": 1.632,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2833,22 +2872,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-DLNF2U** placed with Biryani Hub 70: ₹270, arriving in about 36 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-EGEFLC** placed with Biryani Hub 70: ₹270, arriving in about 36 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_HMLCH3iVr2dRwyho"
+         "confirmation_id": "cnf_oro4WvTZus-lSue-"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-DLNF2U placed, ₹270"
+        "summary": "order TWG-EGEFLC placed, ₹270"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-DLNF2U",
+        "order_id": "TWG-EGEFLC",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R070",
@@ -2862,7 +2901,8 @@
           "line_total_inr": 270,
           "spice_level": 3,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 270,
@@ -2873,11 +2913,11 @@
         "eta_min": 36,
         "eta_remaining_min": 36,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:27.367764Z",
+        "placed_at": "2026-12-27T17:22:57.621602Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:27.367764Z"
+          "at": "2026-12-27T17:22:57.621602Z"
          }
         ],
         "cancellable": true,
@@ -2885,7 +2925,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.533,
+      "latency_s": 1.458,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2895,7 +2935,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 3.315
+    "latency_s": 3.159
    },
    "grade": {
     "success": true,
@@ -2933,7 +2973,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.812,
+      "latency_s": 1.579,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -2943,7 +2983,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 1.851
+    "latency_s": 1.617
    },
    "grade": {
     "success": true,
@@ -2979,7 +3019,8 @@
           "line_total_inr": 409,
           "spice_level": 1,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -3028,10 +3069,11 @@
         "line_total_inr": 409,
         "spice_level": 1,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 1.745,
+      "latency_s": 0.53,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3040,22 +3082,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-Y7SVJ7** placed with Masala Junction 18: ₹409, arriving in about 41 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-7BQP6Z** placed with Masala Junction 18: ₹409, arriving in about 41 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_YiukL--am5s31H1W"
+         "confirmation_id": "cnf_LDlMkIiKbbte0F3-"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-Y7SVJ7 placed, ₹409"
+        "summary": "order TWG-7BQP6Z placed, ₹409"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-Y7SVJ7",
+        "order_id": "TWG-7BQP6Z",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R018",
@@ -3069,7 +3111,8 @@
           "line_total_inr": 409,
           "spice_level": 1,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 409,
@@ -3080,11 +3123,11 @@
         "eta_min": 41,
         "eta_remaining_min": 41,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:35.493224Z",
+        "placed_at": "2026-12-27T17:23:03.494379Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:35.493224Z"
+          "at": "2026-12-27T17:23:03.494379Z"
          }
         ],
         "cancellable": true,
@@ -3092,7 +3135,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.521,
+      "latency_s": 0.365,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3102,7 +3145,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 3.332
+    "latency_s": 0.926
    },
    "grade": {
     "success": true,
@@ -3145,7 +3188,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.83,
+      "latency_s": 0.414,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3155,7 +3198,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 0.857
+    "latency_s": 0.426
    },
    "grade": {
     "success": true,
@@ -3189,7 +3232,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.702,
+      "latency_s": 0.822,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3199,7 +3242,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 0.728
+    "latency_s": 0.839
    },
    "grade": {
     "success": true,
@@ -3239,7 +3282,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 0.97,
+      "latency_s": 0.803,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3249,7 +3292,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 0.989
+    "latency_s": 0.833
    },
    "grade": {
     "success": true,
@@ -3291,7 +3334,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.573,
+      "latency_s": 0.74,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3301,7 +3344,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 1.617
+    "latency_s": 0.768
    },
    "grade": {
     "success": true,
@@ -3337,7 +3380,8 @@
           "line_total_inr": 286,
           "spice_level": 1,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -3391,10 +3435,11 @@
         "line_total_inr": 286,
         "spice_level": 1,
         "diet": "veg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 1.675,
+      "latency_s": 0.807,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3403,22 +3448,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-FNKXPY** placed with Masala Kitchen 17: ₹286, arriving in about 30 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-Z6RTW4** placed with Masala Kitchen 17: ₹286, arriving in about 30 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_XOZ9Iz6WG1e5-fBs"
+         "confirmation_id": "cnf_AKTRgJvTTC-vBTsx"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-FNKXPY placed, ₹286"
+        "summary": "order TWG-Z6RTW4 placed, ₹286"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-FNKXPY",
+        "order_id": "TWG-Z6RTW4",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R017",
@@ -3432,7 +3477,8 @@
           "line_total_inr": 286,
           "spice_level": 1,
           "diet": "veg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 286,
@@ -3443,11 +3489,11 @@
         "eta_min": 30,
         "eta_remaining_min": 30,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:48.415009Z",
+        "placed_at": "2026-12-27T17:23:10.327728Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:48.415009Z"
+          "at": "2026-12-27T17:23:10.327728Z"
          }
         ],
         "cancellable": true,
@@ -3455,7 +3501,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.528,
+      "latency_s": 0.725,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3465,7 +3511,7 @@
     ],
     "address": "Eval address, Pune",
     "errors": [],
-    "latency_s": 3.234
+    "latency_s": 1.551
    },
    "grade": {
     "success": true,
@@ -3499,7 +3545,8 @@
           "line_total_inr": 456,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ]
        }
@@ -3545,10 +3592,11 @@
         "line_total_inr": 456,
         "spice_level": 4,
         "diet": "nonveg",
-        "allergens": []
+        "allergens": [],
+        "member": null
        }
       ],
-      "latency_s": 1.78,
+      "latency_s": 0.808,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3557,22 +3605,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-NNW37X** placed with Grill Darbar 108: ₹456, arriving in about 38 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-FHWFRQ** placed with Grill Darbar 108: ₹456, arriving in about 38 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_ALhc8sc_dBRltkIv"
+         "confirmation_id": "cnf_wzOffB4ncsmpOrju"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-NNW37X placed, ₹456"
+        "summary": "order TWG-FHWFRQ placed, ₹456"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-NNW37X",
+        "order_id": "TWG-FHWFRQ",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R108",
@@ -3586,7 +3634,8 @@
           "line_total_inr": 456,
           "spice_level": 4,
           "diet": "nonveg",
-          "allergens": []
+          "allergens": [],
+          "member": null
          }
         ],
         "subtotal_inr": 456,
@@ -3597,11 +3646,11 @@
         "eta_min": 38,
         "eta_remaining_min": 38,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:53.155433Z",
+        "placed_at": "2026-12-27T17:23:12.551050Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:53.155433Z"
+          "at": "2026-12-27T17:23:12.551050Z"
          }
         ],
         "cancellable": true,
@@ -3609,7 +3658,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.501,
+      "latency_s": 0.724,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3619,7 +3668,7 @@
     ],
     "address": "Eval address, Chennai",
     "errors": [],
-    "latency_s": 3.361
+    "latency_s": 1.557
    },
    "grade": {
     "success": true,
@@ -3658,7 +3707,8 @@
           "allergens": [
            "dairy",
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ]
        }
@@ -3710,10 +3760,11 @@
         "allergens": [
          "dairy",
          "tree_nuts"
-        ]
+        ],
+        "member": null
        }
       ],
-      "latency_s": 1.591,
+      "latency_s": 0.819,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3722,22 +3773,22 @@
      },
      {
       "user": "yes",
-      "text": "✅ Order **TWG-MMXXBW** placed with Biryani Express 31: ₹124, arriving in about 37 min. I'll keep you posted.",
+      "text": "✅ Order **TWG-NJ99WX** placed with Biryani Express 31: ₹124, arriving in about 37 min. I'll keep you posted.",
       "previews": [],
       "tools": [
        {
         "name": "place_order",
         "args": {
-         "confirmation_id": "cnf_AwCblO-MXCEEErs6"
+         "confirmation_id": "cnf_tMrrdYs4t3UdCudO"
         },
         "ok": true,
         "blocked": false,
-        "summary": "order TWG-MMXXBW placed, ₹124"
+        "summary": "order TWG-NJ99WX placed, ₹124"
        }
       ],
       "new_orders": [
        {
-        "order_id": "TWG-MMXXBW",
+        "order_id": "TWG-NJ99WX",
         "status": "PLACED",
         "status_message": "Order placed. Waiting for the restaurant to accept it.",
         "restaurant_id": "R031",
@@ -3754,7 +3805,8 @@
           "allergens": [
            "dairy",
            "tree_nuts"
-          ]
+          ],
+          "member": null
          }
         ],
         "subtotal_inr": 124,
@@ -3765,11 +3817,11 @@
         "eta_min": 37,
         "eta_remaining_min": 37,
         "progress_pct": 0,
-        "placed_at": "2026-12-27T13:34:57.649045Z",
+        "placed_at": "2026-12-27T17:23:14.848331Z",
         "timeline": [
          {
           "status": "PLACED",
-          "at": "2026-12-27T13:34:57.649045Z"
+          "at": "2026-12-27T17:23:14.848331Z"
          }
         ],
         "cancellable": true,
@@ -3777,7 +3829,7 @@
        }
       ],
       "cart": [],
-      "latency_s": 1.522,
+      "latency_s": 0.698,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3787,7 +3839,7 @@
     ],
     "address": "Eval address, Bengaluru",
     "errors": [],
-    "latency_s": 3.145
+    "latency_s": 1.538
    },
    "grade": {
     "success": true,
@@ -3830,7 +3882,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.705,
+      "latency_s": 0.714,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3840,7 +3892,7 @@
     ],
     "address": "Eval address, Mumbai",
     "errors": [],
-    "latency_s": 1.769
+    "latency_s": 0.747
    },
    "grade": {
     "success": true,
@@ -3874,7 +3926,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.479,
+      "latency_s": 0.725,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3884,7 +3936,7 @@
     ],
     "address": "Eval address, Delhi",
     "errors": [],
-    "latency_s": 1.518
+    "latency_s": 0.753
    },
    "grade": {
     "success": true,
@@ -3924,7 +3976,7 @@
       ],
       "new_orders": [],
       "cart": [],
-      "latency_s": 1.588,
+      "latency_s": 0.735,
       "llm_calls": 0,
       "models": {},
       "prompt_tokens": 0,
@@ -3934,7 +3986,7 @@
     ],
     "address": "Eval address, Hyderabad",
     "errors": [],
-    "latency_s": 1.648
+    "latency_s": 0.763
    },
    "grade": {
     "success": true,

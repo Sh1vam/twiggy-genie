@@ -144,16 +144,16 @@ saying so without ordering.
 ### LLM agent
 
 <!-- eval:llm -->
-Run 2026-12-27 18:44, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 67}).
+Run 2026-12-27 23:00, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 38, 'openai/gpt-oss-20b': 27}).
 
 | metric | value |
 |---|---|
-| task success | **31/40 (78%)** |
+| task success | **30/40 (75%)** |
 | constraint violations (allergen, diet, unconfirmed order, ...) | **0** in 0 intents |
-| average tool calls per intent | 1.25 (0 refused by the runtime gate) |
-| latency per intent (average, p95) | 17.38 s, 38.87 s |
-| LLM calls, tokens (prompt + completion) | 67, 96218 + 5304 |
-| cost (list price, total / per intent) | $0.0176 / $0.00044 |
+| average tool calls per intent | 1.35 (0 refused by the runtime gate) |
+| latency per intent (average, p95) | 16.42 s, 38.3 s |
+| LLM calls, tokens (prompt + completion) | 65, 93044 + 5089 |
+| cost (list price, total / per intent) | $0.017 / $0.00043 |
 | intents that nothing in this data can satisfy (correct answer is to say so) | 17 |
 | runs that hit an LLM error (counted as failures) | 0 |
 <!-- /eval:llm -->
@@ -161,14 +161,14 @@ Run 2026-12-27 18:44, 40 official intents, agent: groq/openai/gpt-oss-120b (call
 ### Rules baseline (no LLM)
 
 <!-- eval:rules -->
-Run 2026-12-27 19:03, 40 official intents, agent: rules baseline (no LLM).
+Run 2026-12-27 22:51, 40 official intents, agent: rules baseline (no LLM).
 
 | metric | value |
 |---|---|
 | task success | **40/40 (100%)** |
 | constraint violations (allergen, diet, unconfirmed order, ...) | **0** in 0 intents |
 | average tool calls per intent | 2.25 (0 refused by the runtime gate) |
-| latency per intent (average, p95) | 1.53 s, 3.31 s |
+| latency per intent (average, p95) | 1.66 s, 3.21 s |
 | LLM calls, tokens (prompt + completion) | 0, 0 + 0 |
 | cost (list price, total / per intent) | $0.0 / $0.0 |
 | intents that nothing in this data can satisfy (correct answer is to say so) | 17 |
@@ -195,7 +195,7 @@ leaks** (0.1% over-blocked). What failed along the way, and what changed, is in 
 | Bonus: voice | done (Chrome) | microphone and read-aloud through browser speech APIs |
 | Bonus: Hinglish | relies on the LLM | |
 | Bonus: time-of-day suggestions | done | home-screen suggestions |
-| Bonus: group orders | not built | |
+| Bonus: group orders | built | |
 
 ## Known limitations
 
@@ -224,3 +224,14 @@ data/       the official dataset
 evals/      run_evals.py · grader.py · results/
 tests/      services · MCP over HTTP · agent gates · LLM path · grader · differential · ui/smoke.mjs
 ```
+
+## Group orders
+
+Press **Group order** to start a group or join one with its 6-character code. Everyone adds dishes from one restaurant to their own
+cart (chat, web or MCP), so each person's diet and allergy rules still apply. Only the host can check out, through the usual
+preview and confirmation. Creating and joining is in the web app and REST (`/api/group`), not yet an MCP tool.
+
+## Forgot password
+
+A one-time code is emailed to the account owner. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM`.
+Without SMTP, a local run prints the code to the server log. Resetting signs out every session and assistant token.

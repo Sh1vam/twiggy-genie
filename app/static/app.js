@@ -8,7 +8,7 @@ const ALLERGENS = ["peanuts", "tree_nuts", "dairy", "gluten", "soy", "egg", "she
 const DIETS = [["veg", "Veg"], ["jain", "Jain"], ["eggetarian", "Eggetarian"], ["nonveg", "Non-veg"]];
 const DIET_LABEL = Object.fromEntries(DIETS);
 
-const S = { token: null, meta: {}, me: null, cart: null, orders: new Map(), busy: false, voiceOut: false, lang: "en-IN", live: null, rec: null, seen: new Set(), queued: null };
+const S = { group: null, token: null, meta: {}, me: null, cart: null, orders: new Map(), busy: false, voiceOut: false, lang: "en-IN", live: null, rec: null, seen: new Set(), queued: null };
 const UI = { tracking: new Map() };
 
 /* ---------------------------------------------------------------- tiny helpers */
@@ -175,6 +175,7 @@ function authView(message) {
   return h("main", { class: "auth" }, h("div", { class: "auth-card" },
     h("h1", { class: "brand" }, "Twiggy Genie", h("small", null, "Say what you feel like eating. Genie finds it, shows you the bill, and waits for your yes.")),
     h("div", { class: "tabs", role: "tablist" }, tabs.login, tabs.signup), form,
+    h("button", { class: "btn sm ghost", type: "button", onclick: () => forgotModal(email.value) }, "Forgot password?"),
     h("p", { class: "fine" }, "Test login: veg@demo.twiggy.app / twiggy-demo-2026 (also jain@ and nonveg@)"),
     S.meta.demo_enabled === false ? null : demo));
 }
@@ -195,6 +196,7 @@ function appView() {
   UI.pill = h("span", { class: "pill" });
   const header = h("header", { class: "top" }, h("h1", { class: "brand" }, "Twiggy Genie"), UI.pill, UI.chips,
     h("div", { class: "actions" },
+      h("button", { class: "btn sm", type: "button", onclick: groupModal }, "Group order"),
       h("button", { class: "btn sm", type: "button", onclick: connectModal }, "Connect assistant"),
       h("button", { class: "btn sm", type: "button", onclick: profileModal }, "Profile"),
       h("button", { class: "btn sm ghost", type: "button", onclick: resetChat }, "New chat"),
@@ -275,7 +277,7 @@ function renderRail() {
   const all = [...S.orders.values()].sort((a, b) => b.placed_at.localeCompare(a.placed_at));
   const active = all.filter((o) => !["DELIVERED", "CANCELLED"].includes(o.status));
   const past = all.filter((o) => ["DELIVERED", "CANCELLED"].includes(o.status)).slice(0, 2);
-  UI.rail.replaceChildren(h("div", { class: "bar", "aria-hidden": "true" }), cartTicket(S.cart), ...active.map(orderTicket),
+  UI.rail.replaceChildren(h("div", { class: "bar", "aria-hidden": "true" }), ...(S.group ? [groupTicket(S.group)] : []), cartTicket(S.cart), ...active.map(orderTicket),
     ...(S.me?.usual && !active.length ? [usualCard(S.me.usual)] : []), ...past.map(orderTicket));
 }
 
@@ -313,6 +315,7 @@ async function connectLive() {
         wait = 1000;
         if (event === "cart") { S.cart = data.cart; renderRail(); }
         if (event === "order") upsertOrder(data.order);
+        if (event === "group") { S.group = data.group; renderRail(); }
         if (document.hidden) break;
       }
     } catch { if (ctl.signal.aborted) return; }
@@ -333,7 +336,7 @@ function previewCard(p) {
   document.querySelectorAll(".preview-card .btnrow").forEach((n) => n.remove());          // only the newest preview is live
   const card = h("section", { class: "ticket preview-card" }, h("p", { class: "kicker" }, "Order preview"), h("h3", null, p.restaurant_name),
     h("p", { class: "sub" }, `About ${p.eta_min} min \u00b7 ${p.delivery_address}`),
-    h("ul", { class: "lines" }, p.items.map((i) => h("li", null, h("span", null, `${i.quantity}\u00d7`), h("span", { class: "nm" }, i.name), h("span", null, inr(i.line_total_inr))))),
+    h("ul", { class: "lines" }, p.items.map((i) => h("li", null, h("span", null, `${i.quantity}\u00d7`), h("span", { class: "nm" }, i.member ? `${i.name} (${i.member})` : i.name), h("span", null, inr(i.line_total_inr))))),
     h("hr"), sums(p),
     p.acknowledgement_required ? h("p", { class: "warn-line" }, `This is large or over your ${inr(p.budget_inr)} budget, so Genie will ask you to confirm twice.`) : null);
   const approve = () => {
@@ -580,6 +583,62 @@ function profileModal() {
     }, "Save profile"));
 }
 
+/* ---------------------------------------------------------------- group orders and password reset */
+function groupTicket(g) {
+  const o = g.order;
+  const leave = async () => {
+    try { await api("/api/group", { method: "DELETE" }); S.group = null; renderRail(); } catch (e) { notice(e.message, "err"); }
+  };
+  const status = o ? `Order ${o.order_id}: ${STAGE_LABEL[o.status]}` : g.restaurant_name ? `Ordering from ${g.restaurant_name}` : "Share the code. The first dish picks the restaurant.";
+  return h("section", { class: "ticket" }, h("p", { class: "kicker" }, "Group order"), h("h3", null, `Code ${g.code}`), h("p", { class: "sub" }, status),
+    g.members.map((m) => h("p", { class: "sub" }, h("strong", null, `${m.name}${m.host ? " (host)" : ""}${m.you ? " (you)" : ""}: ${inr(m.subtotal_inr)}`), h("br"),
+      m.lines.map((l) => `${l.quantity}\u00d7 ${l.name}`).join(", ") || "Nothing yet")),
+    h("div", { class: "sums" }, h("div", { class: "total" }, h("span", null, "Group items"), h("span", null, inr(g.total_inr)))),
+    h("div", { class: "btnrow" },
+      !o && g.is_host && g.total_inr ? h("button", { class: "btn primary sm", type: "button", onclick: () => send("checkout") }, "Check out group") : null,
+      h("button", { class: "btn sm", type: "button", onclick: leave }, o ? "Dismiss" : g.is_host ? "End group" : "Leave group")));
+}
+
+function groupModal() {
+  if (S.group?.status === "open") { notice(`You are in group ${S.group.code}. See it in the Ticket panel.`); return; }
+  const code = h("input", { type: "text", id: "gcode", maxlength: "6", autocomplete: "off" });
+  const err = h("p", { class: "error", role: "alert" });
+  const enter = async (path, body) => {
+    try {
+      S.group = (await api(path, { method: "POST", body })).group;
+      renderRail();
+      close();
+      notice(`You are in group ${S.group.code}. Add dishes as usual; the Ticket panel shows everyone's.`);
+    } catch (e) { err.textContent = e.message; }
+  };
+  const close = modal("Group order",
+    h("p", { class: "fine" }, "Everyone adds dishes from one restaurant on their own device, and the host checks out once."),
+    h("button", { class: "btn primary", type: "button", onclick: () => enter("/api/group") }, "Start a group"),
+    field("Or join with a code", code),
+    h("button", { class: "btn", type: "button", onclick: () => enter("/api/group/join", { code: code.value }) }, "Join group"), err);
+}
+
+function forgotModal(prefill) {
+  const email = h("input", { type: "email", id: "femail", value: prefill || "" });
+  const code = h("input", { type: "text", id: "fcode", autocomplete: "one-time-code" });
+  const pass = h("input", { type: "password", id: "fpass", minlength: "8", autocomplete: "new-password" });
+  const msg = h("p", { class: "fine", role: "status" });
+  const attempt = async (fn) => { try { await fn(); } catch (e) { msg.textContent = e.message; } };
+  const step2 = h("div", { hidden: true }, field("Code from the email", code), field("New password (8+ characters)", pass),
+    h("button", { class: "btn primary", type: "button", onclick: () => attempt(async () => {
+      const r = await api("/api/auth/reset", { method: "POST", body: { email: email.value, code: code.value, password: pass.value } });
+      S.token = r.token;
+      tokenStore.set(r.token);
+      close();
+      await enterApp();
+    }) }, "Set new password"));
+  const close = modal("Reset your password", field("Email", email),
+    h("button", { class: "btn", type: "button", onclick: () => attempt(async () => {
+      msg.textContent = (await api("/api/auth/forgot", { method: "POST", body: { email: email.value } })).message;
+      step2.hidden = false;
+    }) }, "Send code"), step2, msg);
+}
+
 /* ---------------------------------------------------------------- lifecycle */
 async function signOut(revoke) {
   S.live?.abort();
@@ -587,6 +646,7 @@ async function signOut(revoke) {
   S.token = null;
   S.me = null;
   S.cart = null;
+  S.group = null;
   S.orders.clear();
   S.seen.clear();
   UI.rail = null;
@@ -599,6 +659,7 @@ async function enterApp() {
   S.me = await api("/api/me");
   S.cart = await api("/api/cart");
   await loadOrders();
+  S.group = (await api("/api/group")).group;
   mount(appView());
   renderHeader();
   renderRail();

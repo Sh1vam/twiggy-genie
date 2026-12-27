@@ -9,7 +9,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from .config import settings
@@ -19,7 +19,7 @@ from .models import User
 from .schemas import (CancelOut, CartView, EvalTokenIn, LoginIn, MenuResult, OrderOut, OrderPreviewOut, ProfilePatch, ProfileView,
                       SearchResult, SignupIn)
 from .security import RateLimiter
-from .services import auth, catalog, memory, orders, profile, simulator
+from .services import auth, catalog, groups, memory, orders, profile, reset, simulator
 from .services import cart as cart_svc
 
 log = logging.getLogger("twiggy.api")
@@ -223,6 +223,61 @@ def cancel_order(order_id: str, body: CancelIn, user: User = Depends(current_use
     return orders.cancel(db, user, order_id, body.reason)
 
 
+# ------------------------------------------------------------------ forgot password
+class ForgotIn(BaseModel):
+    email: str = Field(max_length=255)
+
+
+class ResetIn(ForgotIn):
+    code: str = Field(max_length=20)
+    password: str = Field(min_length=8, max_length=200)
+
+
+@router.post("/auth/forgot", dependencies=[Depends(limit_auth)])
+def forgot(body: ForgotIn, db: Session = Depends(get_db)):
+    reset.request_code(db, body.email)
+    return {"message": "If that email has an account, a reset code is on its way."}
+
+
+@router.post("/auth/reset", dependencies=[Depends(limit_auth)])
+def reset_password(body: ResetIn, db: Session = Depends(get_db)):
+    u = reset.reset(db, body.email, body.code, body.password)
+    return {"token": auth.issue_session_token(db, u)}
+
+
+# ------------------------------------------------------------------ group orders
+class JoinIn(BaseModel):
+    code: str = Field(max_length=12)
+
+
+_join_limiter = RateLimiter(10)
+
+
+@router.get("/group")
+def group_view(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return {"group": groups.view(db, user)}
+
+
+@router.post("/group")
+def group_create(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    groups.create(db, user)
+    return {"group": groups.view(db, user)}
+
+
+@router.post("/group/join")
+def group_join(body: JoinIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    if not _join_limiter.allow(user.id):
+        raise ServiceError("RATE_LIMITED", "Too many attempts. Try again in a minute.", status=429)
+    groups.join(db, user, body.code)
+    return {"group": groups.view(db, user)}
+
+
+@router.delete("/group")
+def group_leave(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    groups.leave(db, user)
+    return {"group": None}
+
+
 # ------------------------------------------------------------------ eval contract
 @router.post("/eval/token")
 def eval_token(body: EvalTokenIn, request: Request, db: Session = Depends(get_db)):
@@ -261,11 +316,11 @@ def memory_clear(user: User = Depends(current_user), db: Session = Depends(get_d
     return {"notes": []}
 
 
-def _live_state(user_id: str) -> tuple[dict, list[dict]]:
+def _live_state(user_id: str) -> tuple[dict, list[dict], dict | None]:
     with SessionLocal() as db:
         user = db.get(User, user_id)
         recent = orders.list_orders(db, user, limit=5)          # advances the order simulator
-        return cart_svc.view(db, user).model_dump(), [o.model_dump() for o in recent]
+        return cart_svc.view(db, user).model_dump(), [o.model_dump() for o in recent], groups.view(db, user)
 
 
 @router.get("/stream")
@@ -277,10 +332,13 @@ async def stream(request: Request, user: User = Depends(stream_user)):
 
     async def gen():
         yield sse("hello", {"ok": True})
-        sent_cart, sent = None, {}
+        sent_cart, sent, sent_group = None, {}, None
         deadline = time.monotonic() + settings.stream_max_s
         while not await request.is_disconnected():
-            cart, recent = await asyncio.to_thread(_live_state, uid)
+            cart, recent, group = await asyncio.to_thread(_live_state, uid)
+            if group != sent_group:
+                sent_group = group
+                yield sse("group", {"type": "group", "group": group})
             if cart != sent_cart:
                 sent_cart = cart
                 yield sse("cart", {"type": "cart", "cart": cart})

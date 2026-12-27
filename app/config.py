@@ -109,6 +109,13 @@ class Settings:
         self.genie_mcp_url = e("GENIE_MCP_URL") or ""
         self.public_base_url = (e("PUBLIC_BASE_URL") or "").rstrip("/")
 
+        # password reset email: any SMTP server (e.g. smtp.gmail.com, port 587, with an app password)
+        self.smtp_host = e("SMTP_HOST") or ""
+        self.smtp_port = int(e("SMTP_PORT") or "587")
+        self.smtp_user = e("SMTP_USER") or ""
+        self.smtp_password = e("SMTP_PASSWORD") or ""
+        self.smtp_from = e("SMTP_FROM") or self.smtp_user
+
     @property
     def llm_configured(self) -> bool:
         return bool(self.llm_base_url and self.llm_api_key and self.llm_model)

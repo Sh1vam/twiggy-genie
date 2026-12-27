@@ -21,7 +21,7 @@ from ..errors import ServiceError
 from ..models import CartItem, Order, OrderEvent, OrderPreview, User, utcnow
 from ..schemas import CancelOut, CartLine, OrderOut, OrderPreviewOut, TimelineEntry
 from . import cart as cart_svc
-from . import simulator
+from . import groups, simulator
 
 STATUS_MESSAGES = {
     "PLACED": "Order placed. Waiting for the restaurant to accept it.",
@@ -40,7 +40,11 @@ def _cart_hash(restaurant_id: str, items: list[dict], total: int) -> str:
 
 
 def _validated_snapshot(db: Session, user: User, budget_override: int | None = None) -> cart_svc.Snapshot:
-    snap = cart_svc.snapshot(db, user, budget_override)
+    g = groups.active(db, user)
+    if g and g.host_id != user.id:
+        raise ServiceError("GROUP_MEMBER", "Your dishes are in a group order, and only the host can check out.",
+                           next_step="Tell the user their dishes are saved in the group. They can leave the group to order alone.")
+    snap = groups.snapshot(db, user, g, budget_override) if g else cart_svc.snapshot(db, user, budget_override)
     if not snap.pairs:
         raise ServiceError("CART_EMPTY", "The cart is empty.", next_step="Add dishes with add_to_cart first.")
     if snap.problems:
@@ -149,9 +153,13 @@ def place(db: Session, user: User, confirmation_id: str | None, acknowledged_tot
                   schedule=simulator.schedule_for(now, int(p.get("prep_min", 10)), int(p.get("travel_min", 10))))
     db.add(order)
     db.add(OrderEvent(order_id=oid, status="PLACED", at=now))
-    cart = cart_svc.get_cart(db, user)
-    db.execute(CartItem.__table__.delete().where(CartItem.cart_id == cart.id))
-    cart.restaurant_id, cart.updated_at = None, now
+    g = groups.active(db, user)
+    for u in (groups.members(db, g) if g else [user]):
+        cart = cart_svc.get_cart(db, u)
+        db.execute(CartItem.__table__.delete().where(CartItem.cart_id == cart.id))
+        cart.restaurant_id, cart.updated_at = None, now
+    if g:
+        g.status, g.order_id = "placed", oid
     db.execute(update(OrderPreview).where(OrderPreview.id == prev.id).values(order_id=oid))
     db.commit()
     return to_out(db, order)

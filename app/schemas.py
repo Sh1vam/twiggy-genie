@@ -87,6 +87,7 @@ class CartLine(BaseModel):
     spice_level: int = 0
     diet: DishDiet = "veg"
     allergens: list[str] = []
+    member: Optional[str] = None   # group orders: whose dish (None = the person ordering)
 
 
 class CartView(BaseModel):
