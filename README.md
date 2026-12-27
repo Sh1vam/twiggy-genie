@@ -4,7 +4,7 @@ A small Twiggy commerce backend, a remote **MCP server** (Streamable HTTP, one b
 orders through those same MCP tools. Say *"something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian"* and it searches,
 fills your cart, shows the bill, waits for your **yes**, places the order and tracks it.
 
-**Live:** `https://twiggy-genie-azure-omega.vercel.app/` (MCP endpoint: `/mcp`)
+**Live:** `https://twiggy-genie-azure-omega.vercel.app` (MCP endpoint: `/mcp`)
 
 The safety rules live in code, below every door (REST, MCP, Genie): allergens and diet, closed restaurants, the confirmation id,
 a second confirmation above ₹2,000 or over budget, and prompt-injection filtering of restaurant text. See [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -25,7 +25,7 @@ Or press **Start demo** on the sign-in page for a throw-away account.
 The required contract: a fresh user with the given profile, whose token is also the MCP bearer token.
 
 ```bash
-BASE=https://twiggy-genie-azure-omega.vercel.app/        # or http://localhost:8000
+BASE=https://twiggy-genie-azure-omega.vercel.app        # or http://localhost:8000
 curl -s -X POST $BASE/api/eval/token -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"tw_..."}
@@ -72,23 +72,23 @@ A Docker image (`Dockerfile`) and a Render blueprint (`render.yaml`) also work.
 
 ## Connect an assistant to `/mcp`
 
-Use `https://twiggy-genie-azure-omega.vercel.app//mcp` and a token.
+Use `https://twiggy-genie-azure-omega.vercel.app/mcp` and a token.
 
 - **MCP Inspector:** `npx -y @modelcontextprotocol/inspector --cli $BASE/mcp --transport http --header "Authorization: Bearer $TOKEN" --method tools/list`
 - **Claude (web or desktop):** Customize > Connectors > Add custom connector, paste the URL, choose the API key sign-in, and send the
   token as `Authorization: Bearer`. If your account does not offer that, use the Claude Desktop config below.
-- **Claude Code:** `claude mcp add --transport http twiggy-genie https://twiggy-genie-azure-omega.vercel.app//mcp --header "Authorization: Bearer <token>"`
+- **Claude Code:** `claude mcp add --transport http twiggy-genie https://twiggy-genie-azure-omega.vercel.app/mcp --header "Authorization: Bearer <token>"`
 - **Cursor** (`.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "twiggy-genie": { "url": "https://twiggy-genie-azure-omega.vercel.app//mcp", "headers": { "Authorization": "Bearer <token>" } } } }
+{ "mcpServers": { "twiggy-genie": { "url": "https://twiggy-genie-azure-omega.vercel.app/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
 - **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
 
 ```json
 { "mcpServers": { "twiggy-genie": { "command": "npx",
-    "args": ["-y", "mcp-remote", "https://twiggy-genie-azure-omega.vercel.app//mcp", "--header", "Authorization:${AUTH_HEADER}"],
+    "args": ["-y", "mcp-remote", "https://twiggy-genie-azure-omega.vercel.app/mcp", "--header", "Authorization:${AUTH_HEADER}"],
     "env": { "AUTH_HEADER": "Bearer <token>" } } } }
 ```
 
