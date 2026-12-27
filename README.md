@@ -135,7 +135,18 @@ saying so without ordering.
 ### LLM agent
 
 <!-- eval:llm -->
-Not run yet. Run the first command above to fill in this section.
+Run 2026-12-27 13:11, 40 official intents, agent: groq/openai/gpt-oss-120b (calls by model: {'openai/gpt-oss-120b': 80}).
+
+| metric | value |
+|---|---|
+| task success | **31/40 (78%)** |
+| constraint violations (allergen, diet, unconfirmed order, ...) | **0** in 0 intents |
+| average tool calls per intent | 1.5 (0 refused by the runtime gate) |
+| latency per intent (average, p95) | 18.87 s, 38.4 s |
+| LLM calls, tokens (prompt + completion) | 80, 112601 + 6027 |
+| cost (list price, total / per intent) | $0.0205 / $0.00051 |
+| intents that nothing in this data can satisfy (correct answer is to say so) | 17 |
+| runs that hit an LLM error (counted as failures) | 0 |
 <!-- /eval:llm -->
 
 ### Rules baseline (no LLM)
