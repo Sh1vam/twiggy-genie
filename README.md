@@ -193,7 +193,7 @@ leaks** (0.1% over-blocked). What failed along the way, and what changed, is in 
 | G2 preference memory | done | usual and last order (also per restaurant), remembered likes, spice level and allergies |
 | G3 live tracking | done | `/api/stream` (SSE) updates the order tickets |
 | Bonus: voice | done (Chrome) | microphone and read-aloud through browser speech APIs |
-| Bonus: Hinglish | relies on the LLM; not evaluated | |
+| Bonus: Hinglish | relies on the LLM | |
 | Bonus: time-of-day suggestions | done | home-screen suggestions |
 | Bonus: group orders | not built | |
 
